@@ -6,7 +6,7 @@
   <title>Taking the Hit: What Boxing Does to the Brain</title>
   <meta name="description" content="A scrolling data story by Enoch Kim about boxing, brain injury, and what actually keeps fighters safe.">
   <link rel="preload" href="fonts/Anybody-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -124,22 +124,37 @@
       </header>
       <div class="read">
         <div class="prose">
-          <p>People have been counting boxing deaths for more than a hundred years. One record, the Velazquez Collection, tracks ring deaths back to the 1700s. By 2006 it listed 1,326 of them.</p>
-          <p>Boxing kills far fewer fighters now than it did a century ago.</p>
+          <p>People have been counting boxing deaths for more than a hundred years. The Manuel Velazquez Collection, kept up by the historian Joseph Svinth, logs ring deaths back to the 1700s. In April 2006 it listed 1,326. By October 2011 it was up to 1,865.</p>
+          <p>Counted by decade, the worst stretch was the 1920s and 1930s, with more than 200 deaths each. Then the numbers fell. The 1980s had 83, a little over a third of the 1920s total.</p>
+          <p>The drop didn't keep going. The 2000s logged 103 deaths, more than either of the two decades before.</p>
+          <p class="note">The collection only has deaths someone wrote down, from pro and amateur fights all over the world, so the true totals are higher.</p>
         </div>
-        <figure class="chart chart--draft">
-          <h3 class="chart__title">Boxing deaths by decade, 1890s to 2020s</h3>
-          <div class="chart__art">
-            <svg viewBox="0 0 420 240" aria-label="Sketch of a column chart, one bar per decade">
-              <line class="axis" x1="44" x2="410" y1="200" y2="200"/>
-              <line class="axis" x1="44" x2="44" y1="24" y2="200"/>
-              <g class="sk-bars"><rect x="54" y="150" width="20" height="50"/><rect x="82" y="120" width="20" height="80"/><rect x="110" y="70" width="20" height="130"/><rect x="138" y="40" width="20" height="160"/><rect x="166" y="60" width="20" height="140"/><rect x="194" y="76" width="20" height="124"/><rect x="222" y="100" width="20" height="100"/><rect x="250" y="126" width="20" height="74"/><rect x="278" y="134" width="20" height="66"/><rect x="306" y="146" width="20" height="54"/><rect x="334" y="154" width="20" height="46"/><rect x="362" y="160" width="20" height="40"/></g>
-              <text class="lbl" x="48" y="222">1890s</text><text class="lbl" x="196" y="222">1950s</text><text class="lbl" x="350" y="222">2010s</text>
-              <text class="lbl" x="10" y="14">Deaths per decade</text>
-            </svg>
+        <figure class="chart">
+          <h3 class="chart__title">Known boxing deaths per decade, 1890s to 2000s</h3>
+          <div class="cols" role="img" aria-label="Column chart of boxing deaths per decade. 1890s 134, 1900s 112, 1910s 149, 1920s 233, 1930s 212, 1940s 123, 1950s 148, 1960s 117, 1970s 97, 1980s 83, 1990s 84, 2000s 103.">
+            <p class="cols__y">Deaths per decade</p>
+            <div class="cols__plot" style="--max:250">
+              <span class="cols__grid" style="--at:200"><span>200</span></span>
+              <span class="cols__grid" style="--at:100"><span>100</span></span>
+              <div class="col" style="--v:134"><b>134</b><i></i></div>
+              <div class="col" style="--v:112"><b>112</b><i></i></div>
+              <div class="col" style="--v:149"><b>149</b><i></i></div>
+              <div class="col col--hot" style="--v:233"><b>233</b><i></i></div>
+              <div class="col col--hot" style="--v:212"><b>212</b><i></i></div>
+              <div class="col" style="--v:123"><b>123</b><i></i></div>
+              <div class="col" style="--v:148"><b>148</b><i></i></div>
+              <div class="col" style="--v:117"><b>117</b><i></i></div>
+              <div class="col" style="--v:97"><b>97</b><i></i></div>
+              <div class="col" style="--v:83"><b>83</b><i></i></div>
+              <div class="col" style="--v:84"><b>84</b><i></i></div>
+              <div class="col" style="--v:103"><b>103</b><i></i></div>
+            </div>
+            <div class="cols__x" aria-hidden="true">
+              <span>1890s</span><span class="odd">1900s</span><span>1910s</span><span class="odd">1920s</span><span>1930s</span><span class="odd">1940s</span><span>1950s</span><span class="odd">1960s</span><span>1970s</span><span class="odd">1980s</span><span>1990s</span><span class="odd">2000s</span>
+            </div>
           </div>
-          <figcaption>Chart in progress: the bar heights here are a sketch until the decade totals are in.</figcaption>
-          <p class="chart__src">Data: Velazquez Collection (1890 to 2011), Association of Ringside Physicians (2000 to 2019), Wikipedia list (2020s)</p>
+          <figcaption>The two red bars, the 1920s and 1930s, are the only decades over 200. The collection adds 9 more deaths for 2010 through October 2011, left off because that decade is incomplete.</figcaption>
+          <p class="chart__src">Data: Velazquez Collection, Svinth, Journal of Combative Sport (2011), table of deaths by year. 1,595 deaths from 1890 to 2009. <a href="data/deaths.csv">Download the yearly data (CSV)</a></p>
         </figure>
       </div>
     </section>
@@ -366,6 +381,7 @@
       <ol>
         <li>Svinth, J. R. "Death Under the Spotlight: The Manuel Velazquez Boxing Fatality Collection." Journal of Combative Sport, 2011.</li>
         <li>Svinth, J. R. "Death Under the Spotlight: The Data." Journal of Combative Sport, 2007.</li>
+        <li>Svinth, J. R. "Boxing Fatalities." Journal of Combative Sport, updated November 2007.</li>
         <li>Baird, L. C., et al. "Mortality Resulting From Head Injury in Professional Boxing." Neurosurgery 67(5), 2010.</li>
         <li>Neidecker, J. "Professional Boxing Fatalities From 2000-2019." Association of Ringside Physicians, 2022.</li>
         <li>"List of deaths due to injuries sustained in boxing." Wikipedia.</li>
@@ -395,6 +411,6 @@
     <p>Taking the Hit, by Enoch Kim</p>
   </footer>
 
-  <script src="main.js?v=8"></script>
+  <script src="main.js?v=9"></script>
 </body>
 </html>

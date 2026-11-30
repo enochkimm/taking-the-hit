@@ -222,6 +222,20 @@ a { color: inherit; }
 .split__key span { display: inline-flex; align-items: center; gap: var(--space-2); }
 .split__key i { width: 14px; height: 14px; display: inline-block; }
 
+/* column chart (r2) */
+.cols__y { margin: 0 0 var(--space-3); font-size: 13px; color: var(--ink-muted); }
+.cols__plot { position: relative; height: 240px; margin-left: 32px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; border-bottom: 1.5px solid var(--ink-muted); }
+.cols__grid { position: absolute; left: 0; right: 0; bottom: calc(var(--at) / var(--max) * 100%); border-top: 1px dashed var(--line); pointer-events: none; }
+.cols__grid span { position: absolute; left: -32px; top: -7px; width: 26px; text-align: right; font-size: 11px; line-height: 1; color: var(--ink-muted); }
+.col { position: relative; }
+.col i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--v) / 250 * 100%); background: var(--ink-muted); }
+.col b { position: absolute; left: -4px; right: -4px; bottom: calc(var(--v) / 250 * 100% + 4px); text-align: center; font-family: var(--font-display); font-weight: 800; font-stretch: 110%; font-size: 13px; line-height: 1; }
+.col--hot i { background: var(--damage); }
+.col--hot b { color: var(--damage); }
+.cols__x { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin: var(--space-2) 0 0 32px; font-size: 12px; color: var(--ink-muted); text-align: center; }
+.cols__x span { white-space: nowrap; }
+.chart__src a { color: var(--ink); }
+
 /* horizontal bars (r7) */
 .hbars, .pair { display: grid; gap: var(--space-3); }
 .hbar { display: grid; grid-template-columns: 9.5rem 1fr 3.6rem; align-items: center; gap: var(--space-3); font-size: 15px; }
@@ -326,6 +340,9 @@ a { color: inherit; }
   .caption, .caption:nth-child(even) { left: var(--space-3); right: var(--space-3); max-width: none; top: auto; bottom: 10vh; }
   .poster { margin-top: calc(min(340px, 62vw) * -.9); }
   .dots, .pairs { grid-template-columns: 1fr; }
+  .col b { font-size: 11px; }
+  .cols__x .odd { visibility: hidden; }
+  .cols__x { font-size: 11px; }
   .hbar { grid-template-columns: 7.5rem 1fr 3rem; font-size: 14px; }
   .fighter { grid-template-columns: 1fr; gap: var(--space-4); margin: 0 var(--space-4) 80px; }
   .sources { padding: 80px var(--space-4); }
