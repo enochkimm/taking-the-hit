@@ -6,7 +6,7 @@
   <title>Taking the Hit: What Boxing Does to the Brain</title>
   <meta name="description" content="A scrolling data story by Enoch Kim about boxing, brain injury, and what actually keeps fighters safe.">
   <link rel="preload" href="fonts/Anybody-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -85,7 +85,7 @@
       </div>
     </section>
 
-    <!-- r1 brain explainer. big animated round title (only r1 and r2 get this) -->
+    <!-- r1 brain explainer (real svg). big animated round title (only r1 and r2 get this) -->
     <section class="round" id="r1" data-round="1">
       <header class="takeover takeover--red takeover--big">
         <p class="takeover__big" aria-hidden="true"><span>Round</span><span>1</span></p>
@@ -96,22 +96,53 @@
           <p>Your brain floats in fluid inside your skull. A punch to the jaw snaps the head back and twists it. The brain lags behind, then hits and rotates against the inside of the skull.</p>
           <p>That twisting does the most damage. It can stretch and tear nerve fibers deep in the brain and rip the veins on its surface, which causes bleeding.</p>
         </div>
-        <figure class="chart chart--draft">
-          <h3 class="chart__title">What the brain does on impact</h3>
-          <div class="chart__art">
-            <svg viewBox="0 0 420 240" aria-label="Sketch of a skull with the brain inside and a punch coming from the right">
-              <ellipse class="sk" cx="190" cy="120" rx="160" ry="100"/>
-              <ellipse class="sk sk--dash" cx="205" cy="122" rx="118" ry="70"/>
-              <path class="sk" d="M410 120 L350 120 M362 108 L348 120 L362 132"/>
-              <path class="sk sk--dash" d="M120 60 C90 90 90 150 120 180"/>
-              <text class="lbl" x="40" y="30">Skull</text>
-              <text class="lbl" x="170" y="126">Brain</text>
-              <text class="lbl" x="356" y="100">Punch</text>
-              <text class="lbl" x="40" y="236">Brain twists and lags behind</text>
-            </svg>
-          </div>
-          <figcaption>Explainer in progress: the skull turns, the brain lags behind, with labels for bleeding and stretched nerve fibers.</figcaption>
-          <p class="chart__src">Source: Baird et al., Neurosurgery (2010)</p>
+        <figure class="chart explainer">
+          <h3 class="chart__title">What the brain does when a punch lands</h3>
+          <svg class="explainer__art" viewBox="0 0 420 300" role="img" aria-label="Side view of a skull with the brain inside. A punch hits the jaw from the right, the head twists, the brain lags and turns inside the skull, a vein between brain and skull tears and bleeds, and nerve fibers deep inside stretch.">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+              <clipPath id="brainclip"><ellipse cx="200" cy="128" rx="112" ry="76" transform="rotate(-9 200 128)"/></clipPath>
+            </defs>
+            <!-- skull, side view facing right -->
+            <path class="ex-skull" d="M62 140 C58 66 128 22 206 20 C292 18 352 66 354 132 C355 150 352 160 358 172 L366 188 C369 194 364 198 358 198 L352 200 C352 214 346 226 334 232 L328 252 C324 264 312 270 298 268 L262 262 C250 260 246 250 250 238 C214 240 170 240 130 228 C88 214 64 184 62 140 Z"/>
+            <!-- where the brain sat before the hit -->
+            <ellipse class="ex-ghost" cx="200" cy="128" rx="112" ry="76"/>
+            <!-- brain, turned a little behind the skull -->
+            <g clip-path="url(#brainclip)">
+              <ellipse class="ex-brain" cx="200" cy="128" rx="112" ry="76" transform="rotate(-9 200 128)"/>
+              <path class="ex-fold" d="M100 110 C130 92 150 120 178 100 C206 80 226 108 256 92 C276 82 292 96 306 90"/>
+              <path class="ex-fold" d="M96 150 C126 132 150 160 180 142 C210 124 236 150 266 132 C284 122 300 134 312 128"/>
+              <path class="ex-fold" d="M118 186 C146 170 172 194 204 178 C232 164 256 182 284 168"/>
+              <!-- stretched nerve fibers deep inside -->
+              <path class="ex-fiber" d="M150 132 C172 120 186 146 206 134 C224 124 236 144 254 132"/>
+              <path class="ex-fiber" d="M156 146 C176 136 190 158 210 148 C226 140 238 156 250 148"/>
+            </g>
+            <ellipse class="ex-brain-line" cx="200" cy="128" rx="112" ry="76" transform="rotate(-9 200 128)"/>
+            <!-- bridging veins across the gap, one torn and bleeding -->
+            <path class="ex-vein" d="M150 58 L146 30"/>
+            <path class="ex-vein" d="M196 50 L198 22"/>
+            <path class="ex-vein ex-vein--torn" d="M246 46 L249 36 M251 30 L254 22"/>
+            <path class="ex-bleed" d="M222 40 C238 26 270 24 292 36 C276 34 258 36 240 46 Z"/>
+            <!-- the head twists -->
+            <path class="ex-turn" d="M84 52 C110 22 150 6 196 4" marker-end="url(#ah)"/>
+            <!-- the brain lags -->
+            <path class="ex-lag" d="M118 84 C132 70 150 62 168 58" marker-end="url(#ah)"/>
+            <!-- the punch -->
+            <path class="ex-punch" d="M414 238 L356 228" marker-end="url(#ah)"/>
+            <!-- step numbers -->
+            <g class="ex-num"><circle cx="396" cy="210" r="13"/><text x="396" y="215">1</text></g>
+            <g class="ex-num"><circle cx="64" cy="58" r="13"/><text x="64" y="63">2</text></g>
+            <g class="ex-num"><circle cx="304" cy="18" r="13"/><text x="304" y="23">3</text></g>
+            <g class="ex-num"><circle cx="202" cy="168" r="13"/><text x="202" y="173">4</text></g>
+          </svg>
+          <ol class="explainer__steps">
+            <li><b>The punch</b>A shot to the jaw snaps the head back and twists it.</li>
+            <li><b>The brain lags</b>The skull turns fast. The brain, floating in fluid, falls behind, then turns against the inside of the skull. The dashed line is where it started.</li>
+            <li><b>Veins tear</b>Veins that bridge the gap between the brain and its tough outer covering stretch and can tear. Blood pools in that gap, a subdural hematoma.</li>
+            <li><b>Fibers stretch</b>Deep inside, the twisting stretches and tears long nerve fibers. Doctors call it diffuse axonal injury.</li>
+          </ol>
+          <figcaption>Baird and colleagues name these two injuries, subdural hematoma and diffuse axonal injury, as the result of the turning forces in boxing. Simplified drawing, not to scale.</figcaption>
+          <p class="chart__src">Sources: Baird et al., Neurosurgery (2010); Encyclopaedia Britannica, "Subdural hematoma"</p>
         </figure>
       </div>
     </section>
@@ -424,6 +455,7 @@
         <li>Karpman, S., et al. "Combative Sports Injuries: An Edmonton Retrospective." Clinical Journal of Sport Medicine, 2016.</li>
         <li>"Use of Head Guards in AIBA Boxing Tournaments." Clinical Journal of Sport Medicine, 2017.</li>
         <li>"A Systematic Review and Meta-Analysis Investigating Head Trauma in Boxing." Clinical Journal of Sport Medicine, 2023.</li>
+        <li>Encyclopaedia Britannica. "Subdural hematoma."</li>
         <li>CNN. "Each year, 13 boxers on average die in the ring." 2019.</li>
         <li>BoxRec. Professional boxing records.</li>
         <li>"'Billion-Dollar Baby' Heather Hardy sues boxing world for brain injuries." New York Post via Yahoo Sports, 2025.</li>
@@ -439,6 +471,6 @@
     <p>Taking the Hit, by Enoch Kim</p>
   </footer>
 
-  <script src="main.js?v=11"></script>
+  <script src="main.js?v=12"></script>
 </body>
 </html>
