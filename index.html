@@ -4,58 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Taking the Hit: What Boxing Does to the Brain</title>
-  <meta name="description" content="A scrolling data story by Enoch Kim on boxing, brain injury, and what actually keeps fighters safe.">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <meta name="description" content="A scrolling data story by Enoch Kim about boxing, brain injury, and what actually keeps fighters safe.">
+  <link rel="preload" href="fonts/Anybody-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
-  <!-- round counter in the corner -->
+  <!-- round counter, top right -->
   <div class="round-card" aria-hidden="true">
     <span class="round-card__label">Round</span>
-    <span class="round-card__num" id="roundNum">–</span>
+    <span class="round-card__num" id="roundNum">1</span>
   </div>
 
-  <!-- hero / parallax -->
-  <header class="hero" id="top">
-    <div class="hero__stage">
-      <svg class="layer layer--crowd" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- dock, bottom center -->
+  <nav class="dock" aria-label="Jump to a round">
+    <a href="#r1">1</a><a href="#r2">2</a><a href="#r3">3</a><a href="#r4">4</a>
+    <a href="#top" class="dock__bell" aria-label="Back to the top">TH</a>
+    <a href="#r5">5</a><a href="#r6">6</a><a href="#r7">7</a><a href="#r8">8</a>
+  </nav>
+
+  <!-- hero. crowd, ropes, then the glove comes at you -->
+  <header class="scene scene--hero" id="top">
+    <div class="stage">
+      <svg class="crowd" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
-          <pattern id="crowd" width="22" height="26" patternUnits="userSpaceOnUse">
-            <circle cx="11" cy="9" r="6" fill="#000" opacity=".55"/>
-            <rect x="4" y="15" width="14" height="14" rx="6" fill="#000" opacity=".55"/>
+          <pattern id="seat" width="24" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="9" r="6.5" fill="#24365a"/>
+            <rect x="4" y="16" width="16" height="14" rx="7" fill="#24365a"/>
           </pattern>
         </defs>
-        <rect width="1200" height="400" fill="url(#crowd)"/>
+        <rect width="1200" height="420" fill="url(#seat)"/>
       </svg>
 
-      <div class="layer layer--ropes" aria-hidden="true">
-        <span class="rope rope--red"></span>
-        <span class="rope rope--white"></span>
-        <span class="rope rope--blue"></span>
-      </div>
+      <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <div class="hero__title">
-        <h1>Taking<br>the Hit</h1>
+      <div class="hero__words">
+        <h1 class="hero__title">Taking<br>the Hit</h1>
         <p class="hero__dek">What boxing does to the brain, and what actually keeps fighters safe.</p>
-        <p class="hero__byline">Enoch Kim, Information Design, Fall 2026</p>
+        <p class="hero__by">By Enoch Kim</p>
       </div>
 
-      <svg class="layer layer--glove" viewBox="0 0 220 200" aria-hidden="true">
-        <path d="M60 40 C60 15 95 5 130 10 C175 16 205 45 205 95 C205 140 180 165 140 168 L95 168 C70 168 55 150 55 125 L55 110 C35 108 22 95 22 78 C22 60 38 50 58 54 Z" fill="#C8102E"/>
-        <path d="M58 54 C70 58 76 70 74 88" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
-        <rect x="88" y="166" width="72" height="30" rx="4" fill="#fff" stroke="#000" stroke-width="5"/>
-      </svg>
+      <div class="glove" aria-hidden="true">
+        <svg viewBox="0 0 220 200">
+          <path class="glove__fist" d="M60 40 C60 15 95 5 130 10 C175 16 205 45 205 95 C205 140 180 165 140 168 L95 168 C70 168 55 150 55 125 L55 110 C35 108 22 95 22 78 C22 60 38 50 58 54 Z"/>
+          <path class="glove__line" d="M58 54 C70 58 76 70 74 88"/>
+          <rect class="glove__cuff" x="88" y="166" width="72" height="30"/>
+        </svg>
+      </div>
+
+      <div class="hero__wipe" aria-hidden="true"></div>
+      <p class="hero__hint">Scroll</p>
     </div>
-    <p class="hero__scroll">Scroll to start the fight</p>
   </header>
+
+  <!-- fight poster. it pins and takes damage while the captions go by -->
+  <section class="scene scene--poster" aria-label="The fight card">
+    <div class="stage">
+      <div class="stage__red" aria-hidden="true"></div>
+
+      <div class="poster" aria-hidden="true">
+        <div class="poster__top"><span>Friday night</span><span>8 rounds</span></div>
+        <div class="poster__title">Taking<span>the hit</span></div>
+        <div class="poster__glove poster__glove--l"></div>
+        <div class="poster__glove poster__glove--r"></div>
+        <div class="poster__ring"><i></i><i></i><i></i></div>
+        <div class="poster__bottom">What boxing does to the brain<small>100 years of ring data</small></div>
+
+        <span class="mark stamp stamp--paper" data-mark="0" style="top:27%;left:5%">1,326</span>
+        <span class="mark stamp" data-mark="1" style="top:47%;right:6%">KO</span>
+        <span class="mark scrawl" data-mark="2" style="top:33%;right:5%">punch drunk</span>
+        <span class="mark tape" data-mark="3" style="top:-6px;left:92px"></span>
+        <span class="mark scrawl" data-mark="3" style="top:73%;left:7%">it adds up</span>
+      </div>
+
+      <div class="captions">
+        <p class="caption" data-cap="0">By 2006, one record had counted 1,326 boxers killed by injuries from the ring.</p>
+        <p class="caption" data-cap="1">From 1950 to 2007, 64% of pro boxing deaths came after a knockout.</p>
+        <p class="caption" data-cap="2">In 1928, a doctor described fighters the crowd called "punch drunk."</p>
+        <p class="caption" data-cap="3">For most fighters, the damage builds slowly, one fight at a time.</p>
+      </div>
+    </div>
+  </section>
 
   <main>
 
     <!-- intro -->
-    <section class="chapter chapter--intro" data-round="–">
+    <section class="read read--intro">
       <div class="prose">
-        <p class="lead">Boxers get hit in the head for a living. Most of them know it's dangerous, and they step in the ring anyway. So what is all that punishment actually doing to their brains?</p>
-        <p>But what's actually happening in there? This project tries to answer five questions:</p>
+        <p class="lead">Boxers get hit in the head for a living. Most of them know it's dangerous and step in the ring anyway. So what is all that punishment doing to their brains?</p>
+        <p>This project looks at five questions:</p>
         <ol class="questions">
           <li>How many boxers have died from ring injuries, and has that gone down over time?</li>
           <li>What actually happens to your brain when you get knocked out or concussed?</li>
@@ -67,174 +104,203 @@
     </section>
 
     <!-- r1 brain explainer -->
-    <section class="chapter" data-round="1" id="impact">
-      <div class="prose">
-        <h2>The punch lands</h2>
-        <p>Your brain floats in fluid inside your skull. A punch to the jaw doesn't just push your head back, it twists it. The brain lags behind, then slams and rotates against the inside of the skull.</p>
-        <p>That twisting is what does the most damage. It can stretch and tear nerve fibers deep in the brain and rip the veins on its surface, which causes bleeding.</p>
-      </div>
-      <figure class="ph ph--explainer">
-        <div class="ph__art ph__art--brain" aria-hidden="true">
-          <svg viewBox="0 0 400 220"><ellipse cx="200" cy="110" rx="170" ry="95" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="215" cy="112" rx="125" ry="68" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><path d="M380 110 L330 110" stroke="currentColor" stroke-width="3"/><path d="M342 100 L330 110 L342 120" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    <section class="round" id="r1" data-round="1">
+      <header class="takeover takeover--red" data-tone="red">
+        <p class="takeover__big" aria-hidden="true"><span>Round</span><span>1</span></p>
+        <h2 class="takeover__title">The punch lands</h2>
+      </header>
+      <div class="read">
+        <div class="prose">
+          <p>Your brain floats in fluid inside your skull. A punch to the jaw snaps the head back and twists it. The brain lags behind, then hits and rotates against the inside of the skull.</p>
+          <p>That twisting does the most damage. It can stretch and tear nerve fibers deep in the brain and rip the veins on its surface, which causes bleeding.</p>
         </div>
-        <figcaption>
-          <strong>Explainer: what the brain does on impact</strong>
-          Animated cross-section. Skull rotates, brain lags behind and twists. Labels for subdural bleeding and stretched nerve fibers.
-          <span class="ph__src">Source: Baird et al., Neurosurgery (2010)</span>
-        </figcaption>
-      </figure>
+        <figure class="chart chart--draft">
+          <h3 class="chart__title">What the brain does on impact</h3>
+          <div class="chart__art">
+            <svg viewBox="0 0 400 220" aria-hidden="true"><ellipse class="ghost-line" cx="200" cy="110" rx="170" ry="95"/><ellipse class="ghost-line ghost-line--dash" cx="215" cy="112" rx="125" ry="68"/><path class="ghost-line" d="M392 110 L332 110 M344 100 L332 110 L344 120"/></svg>
+          </div>
+          <figcaption>Explainer graphic in progress: an animated cross section where the skull turns and the brain lags behind, with labels for bleeding and stretched nerve fibers.</figcaption>
+          <p class="chart__src">Source: Baird et al., Neurosurgery (2010)</p>
+        </figure>
+      </div>
     </section>
 
     <!-- r2 deaths by decade -->
-    <section class="chapter" data-round="2" id="deaths">
-      <div class="prose">
-        <h2>A century of ring deaths</h2>
-        <p>People have been counting boxing deaths for over a hundred years. One record, the Velazquez Collection, tracks every ring death it can find back to the 1700s.</p>
-        <p>The trend is clear: boxing used to kill a lot more people than it does now.</p>
-      </div>
-      <figure class="ph ph--chart">
-        <div class="ph__art ph__art--bars" aria-hidden="true">
-          <i style="--h:30%"></i><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:95%"></i><i style="--h:80%"></i><i style="--h:72%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:36%"></i><i style="--h:30%"></i><i style="--h:26%"></i><i style="--h:22%"></i><i style="--h:20%"></i>
+    <section class="round" id="r2" data-round="2">
+      <header class="takeover takeover--red" data-tone="red">
+        <p class="takeover__big" aria-hidden="true"><span>Round</span><span>2</span></p>
+        <h2 class="takeover__title">A century of ring deaths</h2>
+      </header>
+      <div class="read">
+        <div class="prose">
+          <p>People have been counting boxing deaths for more than a hundred years. One record, the Velazquez Collection, tracks ring deaths back to the 1700s. By 2006 it listed 1,326 of them.</p>
+          <p>Boxing kills far fewer fighters now than it did a century ago.</p>
         </div>
-        <figcaption>
-          <strong>Chart 1: Boxing deaths by decade, 1890s–2020s</strong>
-          Column chart, one bar per decade. Red bars.
-          <span class="ph__src">Data: Velazquez Collection (1890–2011), Association of Ringside Physicians (2000–2019), Wikipedia list (2020s)</span>
-        </figcaption>
-      </figure>
+        <figure class="chart chart--draft">
+          <h3 class="chart__title">Boxing deaths by decade, 1890s to 2020s</h3>
+          <div class="chart__art ghost-bars" aria-hidden="true">
+            <i style="--h:30%"></i><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:95%"></i><i style="--h:80%"></i><i style="--h:72%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:36%"></i><i style="--h:30%"></i><i style="--h:26%"></i><i style="--h:22%"></i><i style="--h:20%"></i>
+          </div>
+          <figcaption>Chart in progress: one bar per decade.</figcaption>
+          <p class="chart__src">Data: Velazquez Collection (1890 to 2011), Association of Ringside Physicians (2000 to 2019), Wikipedia list (2020s)</p>
+        </figure>
+      </div>
     </section>
 
     <!-- r3 map -->
-    <section class="chapter" data-round="3" id="where">
-      <div class="prose">
-        <h2>Where it happens</h2>
-        <p>Since 1890, about half of all pro boxing deaths have happened in the United States. The other half are spread across 49 countries.</p>
-      </div>
-      <figure class="ph ph--chart">
-        <div class="ph__art ph__art--map" aria-hidden="true">
-          <i style="--x:22%;--y:38%;--s:46px"></i><i style="--x:47%;--y:30%;--s:18px"></i><i style="--x:30%;--y:66%;--s:16px"></i><i style="--x:78%;--y:42%;--s:20px"></i><i style="--x:86%;--y:72%;--s:12px"></i><i style="--x:52%;--y:58%;--s:10px"></i>
+    <section class="round" id="r3" data-round="3">
+      <header class="takeover takeover--red" data-tone="red">
+        <p class="takeover__big" aria-hidden="true"><span>Round</span><span>3</span></p>
+        <h2 class="takeover__title">Where it happens</h2>
+      </header>
+      <div class="read">
+        <div class="prose">
+          <p>Since 1890, about half of all pro boxing deaths have happened in the United States. The rest are spread across 49 countries.</p>
         </div>
-        <figcaption>
-          <strong>Chart 2: Pro boxing deaths by country</strong>
-          World map with circles sized by number of deaths.
-          <span class="ph__src">Data: Velazquez Collection</span>
-        </figcaption>
-      </figure>
+        <figure class="chart chart--draft">
+          <h3 class="chart__title">Pro boxing deaths by country</h3>
+          <div class="chart__art ghost-map" aria-hidden="true">
+            <i style="--x:22%;--y:38%;--s:46px"></i><i style="--x:47%;--y:30%;--s:18px"></i><i style="--x:30%;--y:66%;--s:16px"></i><i style="--x:78%;--y:42%;--s:20px"></i><i style="--x:86%;--y:72%;--s:12px"></i><i style="--x:52%;--y:58%;--s:10px"></i>
+          </div>
+          <figcaption>Chart in progress: a world map with circles sized by number of deaths.</figcaption>
+          <p class="chart__src">Data: Velazquez Collection</p>
+        </figure>
+      </div>
     </section>
 
     <!-- r4 rounds / KOs -->
-    <section class="chapter" data-round="4" id="when">
-      <div class="prose">
-        <h2>How the fight ends</h2>
-        <p>Of 339 pro boxing deaths between 1950 and 2007, 64% followed a knockout and another 15% a technical knockout. The average fighter who died was 24 years old.</p>
-      </div>
-      <figure class="ph ph--chart">
-        <div class="ph__art ph__art--bars ph__art--short" aria-hidden="true">
-          <i style="--h:12%"></i><i style="--h:15%"></i><i style="--h:22%"></i><i style="--h:30%"></i><i style="--h:38%"></i><i style="--h:44%"></i><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:68%"></i><i style="--h:80%"></i><i style="--h:62%"></i><i style="--h:48%"></i>
+    <section class="round" id="r4" data-round="4">
+      <header class="takeover takeover--red" data-tone="red">
+        <p class="takeover__big" aria-hidden="true"><span>Round</span><span>4</span></p>
+        <h2 class="takeover__title">How the fight ends</h2>
+      </header>
+      <div class="read">
+        <div class="prose">
+          <p>Of 339 pro boxing deaths between 1950 and 2007, 64% followed a knockout and another 15% a technical knockout. The average fighter who died was 24.</p>
         </div>
-        <figcaption>
-          <strong>Chart 3: Deaths by round, and by how the fight ended</strong>
-          Bars for rounds 1–12, plus a split bar: knockout, technical knockout, decision.
-          <span class="ph__src">Data: Baird et al. (2010), Association of Ringside Physicians (2000–2019)</span>
-        </figcaption>
-      </figure>
+        <figure class="chart chart--draft">
+          <h3 class="chart__title">Deaths by round and by how the fight ended</h3>
+          <div class="chart__art ghost-bars ghost-bars--short" aria-hidden="true">
+            <i style="--h:12%"></i><i style="--h:15%"></i><i style="--h:22%"></i><i style="--h:30%"></i><i style="--h:38%"></i><i style="--h:44%"></i><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:68%"></i><i style="--h:80%"></i><i style="--h:62%"></i><i style="--h:48%"></i>
+          </div>
+          <figcaption>Chart in progress: bars for rounds 1 to 12, plus a split bar for knockout, technical knockout, and decision.</figcaption>
+          <p class="chart__src">Data: Baird et al. (2010), Association of Ringside Physicians (2000 to 2019)</p>
+        </figure>
+      </div>
     </section>
 
     <!-- r5 cleveland clinic stuff -->
-    <section class="chapter" data-round="5" id="career">
-      <div class="prose">
-        <h2>The damage you don't see</h2>
-        <p>Deaths are rare. The bigger risk is slow. A Cleveland Clinic study has been scanning the brains of hundreds of pro boxers and MMA fighters every year. The more fights someone has had, the smaller certain parts of their brain get, and the slower they do on thinking-speed tests.</p>
-      </div>
-      <figure class="ph ph--chart">
-        <div class="ph__art ph__art--line" aria-hidden="true">
-          <svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M10 40 C120 55 200 95 390 170" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor" opacity=".5"><circle cx="40" cy="52" r="4"/><circle cx="80" cy="44" r="4"/><circle cx="120" cy="70" r="4"/><circle cx="160" cy="66" r="4"/><circle cx="200" cy="96" r="4"/><circle cx="240" cy="104" r="4"/><circle cx="280" cy="130" r="4"/><circle cx="320" cy="140" r="4"/><circle cx="360" cy="162" r="4"/></g></svg>
+    <section class="round" id="r5" data-round="5">
+      <header class="takeover takeover--red" data-tone="red">
+        <p class="takeover__big" aria-hidden="true"><span>Round</span><span>5</span></p>
+        <h2 class="takeover__title">The damage you don't see</h2>
+      </header>
+      <div class="read">
+        <div class="prose">
+          <p>Deaths are rare. The bigger risk builds slowly.</p>
+          <p>A Cleveland Clinic study scans the brains of pro boxers and MMA fighters every year. The more fights someone has had, the smaller certain parts of their brain get, and the slower they do on thinking speed tests.</p>
         </div>
-        <figcaption>
-          <strong>Chart 4: Number of pro fights vs. brain volume and processing speed</strong>
-          Scatter plot with a trend line. A "damage meter" fills as you scroll past more fights.
-          <span class="ph__src">Data: Professional Fighters Brain Health Study, British Journal of Sports Medicine (2015)</span>
-        </figcaption>
-      </figure>
+        <figure class="chart chart--draft">
+          <h3 class="chart__title">Number of pro fights vs. brain volume and processing speed</h3>
+          <div class="chart__art" aria-hidden="true">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="none"><path class="ghost-line" d="M10 40 C120 55 200 95 390 170"/><g class="ghost-dots"><circle cx="40" cy="52" r="5"/><circle cx="80" cy="44" r="5"/><circle cx="120" cy="70" r="5"/><circle cx="160" cy="66" r="5"/><circle cx="200" cy="96" r="5"/><circle cx="240" cy="104" r="5"/><circle cx="280" cy="130" r="5"/><circle cx="320" cy="140" r="5"/><circle cx="360" cy="162" r="5"/></g></svg>
+          </div>
+          <figcaption>Chart in progress: a scatter plot with a trend line.</figcaption>
+          <p class="chart__src">Data: Professional Fighters Brain Health Study, British Journal of Sports Medicine (2015)</p>
+        </figure>
+      </div>
     </section>
 
     <!-- r6 cte -->
-    <section class="chapter" data-round="6" id="cte">
-      <div class="prose">
-        <h2>From "punch drunk" to CTE</h2>
-        <p>In 1928, a doctor named Harrison Martland described something boxing fans already had a name for: "punch drunk." Fighters with slurred speech, shaky hands, and memory problems.</p>
-        <p>Today we call it CTE, chronic traumatic encephalopathy, and it can only be confirmed after death. When Boston University studied the donated brains of 376 former NFL players, 345 had it. In a brain bank of regular people, it was 1 out of 164.</p>
-        <p class="note">Brain banks get more donations from families who already suspect something was wrong, so these numbers aren't the rate for every player.</p>
+    <section class="round" id="r6" data-round="6">
+      <header class="takeover takeover--bruise" data-tone="bruise">
+        <p class="takeover__big" aria-hidden="true"><span>Round</span><span>6</span></p>
+        <h2 class="takeover__title">From "punch drunk" to CTE</h2>
+      </header>
+      <div class="read">
+        <div class="prose">
+          <p>In 1928, a doctor named Harrison Martland described something boxing fans already had a name for: "punch drunk." Fighters with slurred speech, shaky hands, and memory problems.</p>
+          <p>Today it's called CTE, chronic traumatic encephalopathy, and it can only be confirmed after death. When Boston University studied the donated brains of 376 former NFL players, 345 had it. In a brain bank of regular people, it was 1 out of 164.</p>
+          <p class="note">Brain banks get more donations from families who already suspect something was wrong, so these numbers aren't the rate for every player.</p>
 
-        <!-- heather hardy, public info only (lawsuits + news) -->
-        <div class="fighter">
-          <h3>Heather Hardy</h3>
-          <dl>
-            <div><dt>Pro record</dt><dd>24–3</dd></div>
-            <div><dt>Fights</dt><dd>27</dd></div>
-            <div><dt>Title</dt><dd>WBO featherweight champion</dd></div>
-          </dl>
-          <p>Heather Hardy grew up in Brooklyn and became a world champion. In lawsuits she has filed since retiring, she says she now lives with CTE and frontal lobe damage, along with daily seizures, convulsions, and muscle spasms. Her eye doctor concluded she'd had multiple concussions that added up over time, and called her rematch with Amanda Serrano the "tipping point."</p>
-          <p class="note">Since CTE can only be confirmed after death, her diagnosis is a clinical one, based on her symptoms and fight history.</p>
+          <!-- heather hardy, public info only (lawsuits + news) -->
+          <article class="fighter">
+            <h3 class="fighter__name">Heather Hardy</h3>
+            <dl class="fighter__stats">
+              <div><dt>Pro record</dt><dd>24-3</dd></div>
+              <div><dt>Fights</dt><dd>27</dd></div>
+              <div><dt>Title</dt><dd>WBO featherweight</dd></div>
+            </dl>
+            <p>Heather Hardy grew up in Brooklyn and became a world champion. In lawsuits she has filed since retiring, she says she now lives with CTE and frontal lobe damage, along with daily seizures, convulsions, and muscle spasms. Her eye doctor concluded she'd had multiple concussions that added up over time, and called her rematch with Amanda Serrano the "tipping point."</p>
+            <p class="fighter__note">Since CTE can only be confirmed after death, her diagnosis is a clinical one, based on her symptoms and fight history.</p>
+          </article>
         </div>
+        <figure class="chart">
+          <h3 class="chart__title">CTE in donated brains</h3>
+          <div class="dots">
+            <div class="dotgrid" data-total="376" data-hit="345"><p><b>345</b> of 376 former NFL players studied</p></div>
+            <div class="dotgrid" data-total="164" data-hit="1"><p><b>1</b> of 164 regular brain donors</p></div>
+          </div>
+          <p class="chart__src">Data: Boston University CTE Center (2023)</p>
+        </figure>
       </div>
-      <figure class="ph ph--chart">
-        <div class="ph__art ph__art--dots" aria-hidden="true">
-          <div class="dotgrid" data-total="376" data-hit="345"><p>Former NFL players studied</p></div>
-          <div class="dotgrid" data-total="164" data-hit="1"><p>Regular brain donors</p></div>
-        </div>
-        <figcaption>
-          <strong>Chart 5: CTE in donated brains vs. the general population</strong>
-          Two grids of dots: 376 former players vs. 164 regular donors, with CTE cases filled in red.
-          <span class="ph__src">Data: Boston University CTE Center (2023); Martland, JAMA (1928)</span>
-        </figcaption>
-      </figure>
     </section>
 
     <!-- r7 other sports -->
-    <section class="chapter" data-round="7" id="sports">
-      <div class="prose">
-        <h2>Is boxing the worst?</h2>
-        <p>It depends how you measure it. In college sports, wrestling and ice hockey have the highest concussion rates, with football close behind.</p>
-        <p>When doctors in Edmonton compared over a decade of post-fight exams, MMA fighters got hurt more often, but mostly cuts and bruises. Boxers were more likely to be knocked unconscious.</p>
-      </div>
-      <figure class="ph ph--chart">
-        <div class="ph__art ph__art--hbars" aria-hidden="true">
-          <i style="--w:92%"></i><i style="--w:70%"></i><i style="--w:66%"></i><i style="--w:58%"></i><i style="--w:40%"></i>
+    <section class="round" id="r7" data-round="7">
+      <header class="takeover takeover--red" data-tone="red">
+        <p class="takeover__big" aria-hidden="true"><span>Round</span><span>7</span></p>
+        <h2 class="takeover__title">Is boxing the worst?</h2>
+      </header>
+      <div class="read">
+        <div class="prose">
+          <p>It depends on what you count. In college sports, wrestling and ice hockey have the highest concussion rates, with football close behind.</p>
+          <p>When doctors in Edmonton compared more than a decade of post fight exams, MMA fighters got hurt more often, mostly with cuts and bruises. Boxers were more likely to be knocked unconscious.</p>
         </div>
-        <figcaption>
-          <strong>Chart 6: Concussion and knockout rates by sport</strong>
-          Horizontal bars: boxing, MMA, football, hockey, soccer, wrestling.
-          <span class="ph__src">Data: NCAA Injury Surveillance Program (2015), Karpman et al. (2016), CDC (2019)</span>
-        </figcaption>
-      </figure>
+        <figure class="chart chart--draft">
+          <h3 class="chart__title">Concussion and knockout rates by sport</h3>
+          <div class="chart__art ghost-hbars" aria-hidden="true">
+            <i style="--w:92%"></i><i style="--w:70%"></i><i style="--w:66%"></i><i style="--w:58%"></i><i style="--w:40%"></i>
+          </div>
+          <figcaption>Chart in progress: horizontal bars for boxing, MMA, football, hockey, soccer, and wrestling.</figcaption>
+          <p class="chart__src">Data: NCAA Injury Surveillance Program (2015), Karpman et al. (2016), CDC (2019)</p>
+        </figure>
+      </div>
     </section>
 
     <!-- r8 rule changes -->
-    <section class="chapter chapter--blue" data-round="8" id="changes">
-      <div class="prose">
-        <h2>What actually changed</h2>
-        <p>In 1982, Duk-koo Kim died after a title fight with Ray Mancini. Soon after, title fights were cut from 15 rounds to 12, and boxing deaths dropped sharply.</p>
-        <p>But here's the twist: researchers who studied 339 deaths found the drop probably <em>wasn't</em> because of fewer rounds. It lined up better with shorter careers, fewer fights, and more doctors at ringside.</p>
-      </div>
-      <figure class="ph ph--chart">
-        <div class="ph__art ph__art--timeline" aria-hidden="true">
-          <span style="--x:18%">1928</span><span style="--x:46%">1982</span><span style="--x:52%">12 rds</span><span style="--x:84%">2013</span>
+    <section class="round" id="r8" data-round="8">
+      <header class="takeover takeover--red" data-tone="red">
+        <p class="takeover__big" aria-hidden="true"><span>Round</span><span>8</span></p>
+        <h2 class="takeover__title">What actually changed</h2>
+      </header>
+      <div class="read">
+        <div class="prose">
+          <p>In 1982, Duk-koo Kim died after a title fight with Ray Mancini. Title fights were later cut from 15 rounds to 12, and boxing deaths dropped sharply after 1983.</p>
+          <p>Researchers who studied 339 deaths didn't find that fewer rounds caused the drop. It lined up better with shorter careers, fewer fights, and more medical oversight.</p>
         </div>
-        <figcaption>
-          <strong>Chart 7: Safety changes on a timeline, over the death rate</strong>
-          Line of deaths per year with markers for rule changes: 12-round title fights, ringside doctors, brain scans, headgear removed from Olympic-style men's boxing (2013).
-          <span class="ph__src">Data: Baird et al. (2010), Velazquez Collection, AIBA headgear study (2017)</span>
-        </figcaption>
-      </figure>
+        <figure class="chart chart--draft">
+          <h3 class="chart__title">Safety changes over the death rate</h3>
+          <div class="chart__art ghost-timeline" aria-hidden="true">
+            <span style="--x:16%">1928</span><span style="--x:46%">1982</span><span style="--x:56%">12 rds</span><span style="--x:84%">2013</span>
+          </div>
+          <figcaption>Chart in progress: deaths per year as a line, with markers for 12 round title fights, ringside doctors, brain scans, and headgear coming off in Olympic style men's boxing in 2013.</figcaption>
+          <p class="chart__src">Data: Baird et al. (2010), Velazquez Collection, AIBA headgear study (2017)</p>
+        </figure>
+      </div>
     </section>
 
     <!-- ending -->
-    <section class="chapter chapter--end" data-round="F">
-      <div class="prose">
-        <h2>The final bell</h2>
-        <p>Boxing is a lot less deadly than it was a hundred years ago. But the damage that matters most for most fighters isn't a single night in the ring. It builds up fight after fight, year after year.</p>
-        <p>The changes that seem to have helped the most aren't about gear. They're about exposure: shorter careers, fewer fights, and doctors who stop a fight early.</p>
+    <section class="round round--end" id="end" data-round="F">
+      <header class="takeover takeover--red" data-tone="red">
+        <p class="takeover__big" aria-hidden="true"><span>Final</span><span>bell</span></p>
+        <h2 class="takeover__title">The final bell</h2>
+      </header>
+      <div class="read read--single">
+        <div class="prose">
+          <p>Boxing is far less deadly than it was a hundred years ago. For most fighters, the bigger risk is the damage that builds over a whole career.</p>
+          <p>The changes that seem to have helped the most limit how much punishment a fighter takes: shorter careers, fewer fights, and doctors at ringside who can stop a fight.</p>
+        </div>
       </div>
     </section>
 
@@ -245,7 +311,7 @@
         <li>Svinth, J. R. "Death Under the Spotlight: The Manuel Velazquez Boxing Fatality Collection." Journal of Combative Sport, 2011.</li>
         <li>Svinth, J. R. "Death Under the Spotlight: The Data." Journal of Combative Sport, 2007.</li>
         <li>Baird, L. C., et al. "Mortality Resulting From Head Injury in Professional Boxing." Neurosurgery 67(5), 2010.</li>
-        <li>Neidecker, J. "Professional Boxing Fatalities From 2000–2019." Association of Ringside Physicians, 2022.</li>
+        <li>Neidecker, J. "Professional Boxing Fatalities From 2000-2019." Association of Ringside Physicians, 2022.</li>
         <li>"List of deaths due to injuries sustained in boxing." Wikipedia.</li>
         <li>Bernick, C., et al. "Repeated head trauma is associated with smaller thalamic volumes and slower processing speed." British Journal of Sports Medicine, 2015.</li>
         <li>Professional Fighters Brain Health Study, weight class and brain health in professional fighters.</li>
@@ -253,8 +319,8 @@
         <li>Boston University CTE Center. "Researchers Find CTE in 345 of 376 Former NFL Players Studied." 2023.</li>
         <li>Martland, H. S. "Punch Drunk." JAMA 91, 1928.</li>
         <li>Franklin, J. L. "From 'punch drunk' to chronic traumatic encephalopathy (CTE)." Hektoen International, 2024.</li>
-        <li>"Epidemiology of Sports-Related Concussion in NCAA Athletes, 2009–2014." American Journal of Sports Medicine, 2015.</li>
-        <li>CDC. "Emergency Department Visits for Sports- and Recreation-Related TBIs Among Children, 2010–2016." MMWR, 2019.</li>
+        <li>"Epidemiology of Sports-Related Concussion in NCAA Athletes, 2009-2014." American Journal of Sports Medicine, 2015.</li>
+        <li>CDC. "Emergency Department Visits for Sports- and Recreation-Related TBIs Among Children, 2010-2016." MMWR, 2019.</li>
         <li>Karpman, S., et al. "Combative Sports Injuries: An Edmonton Retrospective." Clinical Journal of Sport Medicine, 2016.</li>
         <li>"Use of Head Guards in AIBA Boxing Tournaments." Clinical Journal of Sport Medicine, 2017.</li>
         <li>"A Systematic Review and Meta-Analysis Investigating Head Trauma in Boxing." Clinical Journal of Sport Medicine, 2023.</li>
@@ -273,6 +339,6 @@
     <p>Taking the Hit, by Enoch Kim</p>
   </footer>
 
-  <script src="main.js?v=3"></script>
+  <script src="main.js?v=4"></script>
 </body>
 </html>
