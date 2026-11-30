@@ -58,7 +58,7 @@ a { color: inherit; }
   background: radial-gradient(ellipse at 50% 30%, #2a1730 0%, var(--surface) 62%);
 }
 .hero__words {
-  position: absolute; left: 0; right: 0; top: 12vh; z-index: 3;
+  position: absolute; left: 0; right: 0; top: 8vh; z-index: 3;
   text-align: center; padding: 0 var(--space-4);
   will-change: transform, opacity;
 }
@@ -82,10 +82,13 @@ a { color: inherit; }
 .ropes i:nth-child(3) { background: var(--safety); }
 
 /* fighters carousel (fills in from main.js) */
-.fighters { position: absolute; left: 0; right: 0; bottom: 0; height: 52vh; z-index: 2; overflow: hidden; display: none; will-change: transform, opacity; }
+.fighters { position: absolute; left: 0; right: 0; bottom: 0; height: 50vh; z-index: 2; overflow: hidden; display: none; will-change: transform, opacity; }
 .fighters.has-fighters { display: block; }
-.fighters__track { display: flex; height: 100%; align-items: flex-end; width: max-content; animation: slide 60s linear infinite; }
-.fighters__track img { height: 100%; width: auto; margin-right: -4vh; display: block; }
+.fighters::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, var(--surface)); pointer-events: none; }
+.fighters__track { display: flex; height: 100%; align-items: flex-end; width: max-content; animation: slide 70s linear infinite; }
+.fighters__track img { height: 92%; width: auto; margin-right: -7vh; display: block; }
+.fighters__track img:nth-child(even) { height: 80%; }
+.fighters__track img:nth-child(3n) { height: 100%; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* poster scene */
@@ -183,12 +186,13 @@ a { color: inherit; }
   min-height: 46vh; padding-top: var(--space-7);
 }
 .takeover__label { margin: 0 0 var(--space-2); font-family: var(--font-display); font-weight: 700; font-stretch: 125%; font-size: 18px; }
-.takeover__stat { margin: 0; font-size: 17px; line-height: 1.35; max-width: 24rem; justify-self: end; }
+.takeover__stat { margin: 0; font-size: 17px; line-height: 1.35; max-width: 30rem; justify-self: end; }
 .takeover__stat span {
   display: block; margin-bottom: var(--space-2);
   font-family: var(--font-display); font-weight: 900; font-stretch: 125%;
-  font-size: clamp(3.6rem, 9vw, 8.5rem); line-height: .85; white-space: nowrap;
+  font-size: clamp(3.2rem, 6vw, 6.5rem); line-height: .85; white-space: nowrap;
 }
+.takeover__stat small { font-size: .42em; }
 .takeover--bruise .takeover__stat span { color: var(--glove-red); }
 
 /* charts */
@@ -310,6 +314,7 @@ a { color: inherit; }
   body { font-size: 17px; }
   .hero__words { top: 14vh; }
   .ropes { bottom: 22vh; }
+  .fighters { height: 44vh; }
   .intro, .read, .ending { grid-template-columns: 1fr; gap: var(--space-5); padding: 80px var(--space-4); }
   .intro__big { position: static; }
   .chart { position: static; padding: var(--space-4); }

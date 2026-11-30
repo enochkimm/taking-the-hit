@@ -131,7 +131,7 @@ document.querySelectorAll('.dotgrid').forEach((g) => {
   g.appendChild(dots);
 });
 
-// fighters carousel: loads img/fighters/1.png, 2.png ... until one is missing
+// fighters carousel: loads img/fighters/1.webp, 2.webp ... until one is missing
 (function loadFighters() {
   const box = document.querySelector('.fighters');
   const track = box.querySelector('.fighters__track');
@@ -149,7 +149,7 @@ document.querySelectorAll('.dotgrid').forEach((g) => {
       });
       box.classList.add('has-fighters');
     };
-    img.src = `img/fighters/${n}.png`;
+    img.src = `img/fighters/${n}.webp`;
   };
   tryOne(1);
 })();
