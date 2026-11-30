@@ -38,10 +38,10 @@ function frame() {
   fighters.style.opacity = 1 - clamp((hp - 0.3) / 0.5);
   hint.style.opacity = 1 - clamp(hp * 6);
 
-  // poster tilts in and pins
+  // poster tilts in and pins. small offset so there's no empty screen before it shows up
   const pp = progress(posterScene);
   const t = ease(clamp(pp / 0.2));
-  poster.style.transform = `translateY(${(1 - t) * 80}vh) rotate(${-12 * (1 - t)}deg)`;
+  poster.style.transform = `translateY(${(1 - t) * 30}vh) rotate(${-12 * (1 - t)}deg)`;
 
   // captions fly past one at a time, each one drops its mark on the poster
   const start = 0.22, span = 0.18;
