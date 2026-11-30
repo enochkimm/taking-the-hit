@@ -357,24 +357,32 @@ a { color: inherit; }
 /* phones */
 @media (max-width: 820px) {
   body { font-size: 17px; }
-  .hero__words { top: 14vh; }
-  .ropes { bottom: 22vh; }
-  .fighters { height: 44vh; }
+  /* phones: fighters go big like mars rejects, less dead scroll */
+  .scene--hero { height: 135vh; }
+  .hero__words { top: 9vh; }
+  .hero__title { font-size: 12.4vw; }
+  .hero__dek { font-size: 1.05rem; }
+  .ropes { bottom: 26vh; gap: 3vh; }
+  .ropes i { height: 9px; }
+  .fighters { height: 64vh; }
+  .fighters__track img { margin-right: -12vh; }
   .intro, .read, .ending { grid-template-columns: 1fr; gap: var(--space-5); padding: 80px var(--space-4); }
   .intro__big { position: static; }
   .chart { position: static; padding: var(--space-4); }
   .takeover { padding: var(--space-4); }
-  .takeover--big { min-height: 56vh; }
-  .takeover__big { left: var(--space-4); font-size: 13vw; }
+  .takeover--big { min-height: 46vh; }
+  .takeover__big { left: var(--space-4); font-size: 12vw; }
   .takeover--stat { grid-template-columns: 1fr; gap: var(--space-4); min-height: 0; padding-top: 80px; padding-right: var(--space-4); }
   .takeover__stat { justify-self: start; }
   .caption, .caption:nth-child(even) { left: var(--space-3); right: var(--space-3); max-width: none; top: auto; bottom: 10vh; }
   .poster { margin-top: calc(min(340px, 62vw) * -.9); }
   .dots, .pairs { grid-template-columns: 1fr; }
-  .col b { font-size: 11px; }
+  .col b { font-size: 12px; }
   .explainer__steps { grid-template-columns: 1fr; }
   .cols__x .odd { visibility: hidden; }
-  .cols__x { font-size: 11px; }
+  .cols__x { font-size: 12px; }
+  .cols__grid span { font-size: 12px; }
+  .poster__bottom small { font-size: 12px; }
   .hbar { grid-template-columns: 7.5rem 1fr 3.4rem; font-size: 14px; }
   .chart__axis { padding-left: calc(7.5rem + var(--space-3)); }
   .pair--wide .hbar { grid-template-columns: 7.5rem 1fr 3.4rem; }
@@ -386,6 +394,12 @@ a { color: inherit; }
   .sources { padding: 80px var(--space-4); }
   .sources ol { columns: 1; }
   .dock a:not(.dock__bell):not([aria-current]) { display: none; }
+  /* small pill in the corner that tucks away while you read */
+  .dock { left: auto; right: var(--space-3); bottom: var(--space-3); padding: 6px; transform: translateY(160%); }
+  .dock.is-on { transform: none; }
+  .dock.is-on.is-tucked { transform: translateY(160%); }
+  .dock a { width: 36px; height: 36px; font-size: 14px; }
+  .dock .dock__bell { width: 44px; height: 44px; font-size: 17px; }
   .round-card { display: none; }
   .dock a[aria-current] { order: -1; }
 }

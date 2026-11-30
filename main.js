@@ -12,6 +12,7 @@ function progress(el) {
   return clamp(-r.top / (r.height - window.innerHeight));
 }
 
+const small = window.matchMedia('(max-width: 820px)');
 const hero = document.querySelector('.scene--hero');
 const words = hero.querySelector('.hero__words');
 const ropes = hero.querySelector('.ropes');
@@ -33,9 +34,11 @@ function frame() {
   const e = ease(hp);
   words.style.transform = `translateY(${-e * 30}vh) scale(${1 - e * 0.25})`;
   words.style.opacity = 1 - clamp((hp - 0.25) / 0.45);
-  ropes.style.transform = `translateY(${e * 40}vh)`;
-  fighters.style.transform = `translateY(${e * 45}vh)`;
-  fighters.style.opacity = 1 - clamp((hp - 0.3) / 0.5);
+  // on phones the hero is short, so the fighters stay put and scroll off with the page instead of fading to an empty screen
+  const sink = small.matches ? 0 : 45;
+  ropes.style.transform = `translateY(${e * (small.matches ? 0 : 40)}vh)`;
+  fighters.style.transform = `translateY(${e * sink}vh)`;
+  fighters.style.opacity = small.matches ? 1 : 1 - clamp((hp - 0.3) / 0.5);
   hint.style.opacity = 1 - clamp(hp * 6);
 
   // poster tilts in and pins. small offset so there's no empty screen before it shows up
@@ -114,7 +117,16 @@ function chrome() {
   });
   card.classList.toggle('is-red', overRed);
 }
-window.addEventListener('scroll', () => requestAnimationFrame(chrome), { passive: true });
+// on phones the dock hides when you scroll down and comes back when you scroll up
+const phone = window.matchMedia('(max-width: 820px)');
+let lastY = window.scrollY;
+function tuck() {
+  const y = window.scrollY;
+  if (phone.matches && Math.abs(y - lastY) > 8) dock.classList.toggle('is-tucked', y > lastY);
+  if (!phone.matches) dock.classList.remove('is-tucked');
+  lastY = y;
+}
+window.addEventListener('scroll', () => requestAnimationFrame(() => { chrome(); tuck(); }), { passive: true });
 chrome();
 
 // cte dot grids. red = had cte
