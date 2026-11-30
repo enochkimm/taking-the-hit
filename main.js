@@ -141,7 +141,7 @@ document.querySelectorAll('.dotgrid').forEach((g) => {
     img.onload = () => { found.push(img.src); tryOne(n + 1); };
     img.onerror = () => {
       if (!found.length) return;
-      // two copies so the loop is seamless
+      // two copies so the loop never jumps
       [...found, ...found].forEach((src) => {
         const el = document.createElement('img');
         el.src = src; el.alt = '';
