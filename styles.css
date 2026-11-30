@@ -250,6 +250,17 @@ a { color: inherit; }
 .pair .hbar { grid-template-columns: 4rem 1fr 3.6rem; }
 .pair--wide .hbar { grid-template-columns: 9.5rem 1fr 3.6rem; }
 
+/* pairs with longer names (r5) */
+.pairs--stack { grid-template-columns: 1fr; gap: var(--space-4); }
+#r5 .pair .hbar { grid-template-columns: 9.5rem 1fr 4.6rem; }
+#r5 .pair .hbar b { white-space: nowrap; }
+#r5 .pair .hbar__name { line-height: 1.25; }
+
+/* per fight list (r5) */
+.perfight { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.perfight li { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-3); align-items: baseline; font-size: 15px; line-height: 1.4; }
+.perfight b { white-space: nowrap; font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: 20px; line-height: 1; color: var(--damage); }
+
 /* timeline (r8) */
 .timeline { list-style: none; margin: 0; padding: 0 0 0 var(--space-4); border-left: 2px solid var(--line); display: grid; gap: var(--space-4); }
 .timeline li { position: relative; font-size: 16px; line-height: 1.45; }
@@ -348,6 +359,9 @@ a { color: inherit; }
   .hbar { grid-template-columns: 7.5rem 1fr 3rem; font-size: 14px; }
   .chart__axis { padding-left: calc(7.5rem + var(--space-3)); }
   .pair--wide .hbar { grid-template-columns: 7.5rem 1fr 3rem; }
+  #r5 .pair .hbar { grid-template-columns: 7rem 1fr 4rem; }
+  .perfight li { grid-template-columns: 6.5rem 1fr; }
+  .perfight b { font-size: 19px; }
   .fighter { grid-template-columns: 1fr; gap: var(--space-4); margin: 0 var(--space-4) 80px; }
   .sources { padding: 80px var(--space-4); }
   .sources ol { columns: 1; }

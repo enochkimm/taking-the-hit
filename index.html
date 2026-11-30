@@ -6,7 +6,7 @@
   <title>Taking the Hit: What Boxing Does to the Brain</title>
   <meta name="description" content="A scrolling data story by Enoch Kim about boxing, brain injury, and what actually keeps fighters safe.">
   <link rel="preload" href="fonts/Anybody-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -232,7 +232,7 @@
       </div>
     </section>
 
-    <!-- r5 cleveland clinic stuff -->
+    <!-- r5 cleveland clinic study (real numbers, no per-fighter data published so no scatter) -->
     <section class="round" id="r5" data-round="5">
       <header class="takeover takeover--red takeover--stat">
         <div class="takeover__head">
@@ -244,22 +244,34 @@
       <div class="read">
         <div class="prose">
           <p>Deaths are rare. The bigger risk builds slowly.</p>
-          <p>A Cleveland Clinic study scans the brains of pro boxers and MMA fighters every year. The more fights someone has had, the smaller certain parts of their brain get, and the slower they do on thinking speed tests.</p>
+          <p>The Cleveland Clinic's Professional Fighters Brain Health Study scans the brains of pro boxers and MMA fighters and tests how well they think. A 2015 paper from the study looked at 224 fighters.</p>
+          <p>Each extra pro fight was linked to a slightly smaller thalamus, a structure deep in the brain. For boxers it came to about 0.3 to 0.4% per fight. One fight barely registers, but fights pile up over a career.</p>
+          <p>The fighters with the most pro fights did worse on the tests. About 1 in 4 of those with more than 15 fights had trouble on a memory test, compared with about 1 in 10 of those with none. The ones who also fought more than once a year scored 8.8% lower on processing speed.</p>
+          <p class="note">The study compared different fighters at one point in time. It shows that more fights go along with more damage, though on its own it can't prove the fights caused it.</p>
         </div>
-        <figure class="chart chart--draft">
-          <h3 class="chart__title">More fights, smaller brain regions</h3>
-          <div class="chart__art">
-            <svg viewBox="0 0 420 240" aria-label="Sketch of a scatter plot where brain volume goes down as fight count goes up">
-              <line class="axis" x1="50" x2="410" y1="200" y2="200"/>
-              <line class="axis" x1="50" x2="50" y1="24" y2="200"/>
-              <path class="sk" d="M60 50 C160 64 240 110 400 180"/>
-              <g class="sk-dots"><circle cx="80" cy="60" r="5"/><circle cx="110" cy="52" r="5"/><circle cx="150" cy="78" r="5"/><circle cx="190" cy="74" r="5"/><circle cx="230" cy="104" r="5"/><circle cx="270" cy="112" r="5"/><circle cx="310" cy="140" r="5"/><circle cx="350" cy="150" r="5"/><circle cx="385" cy="172" r="5"/></g>
-              <text class="lbl" x="250" y="226">Number of pro fights</text>
-              <text class="lbl" x="6" y="14">Brain volume</text>
-            </svg>
+        <figure class="chart">
+          <h3 class="chart__title">Fighters with the most pro fights scored worse</h3>
+          <div class="pairs pairs--stack">
+            <div class="pair">
+              <p class="pair__q">Had trouble on a verbal memory test</p>
+              <div class="hbar hbar--quiet"><span class="hbar__name">No pro fights</span><span class="hbar__track"><i style="width:10%"></i></span><b>1 in 10</b></div>
+              <div class="hbar hbar--hot"><span class="hbar__name">Over 15 fights</span><span class="hbar__track"><i style="width:25%"></i></span><b>1 in 4</b></div>
+            </div>
+            <div class="pair">
+              <p class="pair__q">Processing speed score (no pro fights = 100)</p>
+              <div class="hbar hbar--quiet"><span class="hbar__name">No pro fights</span><span class="hbar__track"><i style="width:100%"></i></span><b>100</b></div>
+              <div class="hbar hbar--hot"><span class="hbar__name">Over 15 fights, 1+ a year</span><span class="hbar__track"><i style="width:91.2%"></i></span><b>91.2</b></div>
+            </div>
           </div>
-          <figcaption>Chart in progress: one dot per fighter, with the trend line from the study.</figcaption>
-          <p class="chart__src">Data: Professional Fighters Brain Health Study, British Journal of Sports Medicine (2015)</p>
+          <p class="chart__src">Memory shares are rounded in the paper. The speed score is 8.8% lower after adjusting for age, race and education.</p>
+
+          <h3 class="chart__title chart__title--second">What each extra pro fight was linked to</h3>
+          <ul class="perfight">
+            <li><b>0.3 to 0.4%</b>smaller thalamus, boxers (0.2 to 0.3% for MMA fighters)</li>
+            <li><b>0.3%</b>smaller caudate, another structure deep in the brain, across all fighters</li>
+            <li><b>0.19%</b>lower processing speed score</li>
+          </ul>
+          <p class="chart__src">Data: Bernick et al., British Journal of Sports Medicine (2015). 93 boxers, 131 MMA fighters and 22 people who don't fight.</p>
         </figure>
       </div>
     </section>
@@ -427,6 +439,6 @@
     <p>Taking the Hit, by Enoch Kim</p>
   </footer>
 
-  <script src="main.js?v=10"></script>
+  <script src="main.js?v=11"></script>
 </body>
 </html>
