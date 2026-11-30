@@ -266,7 +266,7 @@ a { color: inherit; }
 
 /* pairs with longer names (r5) */
 .pairs--stack { grid-template-columns: 1fr; gap: var(--space-4); }
-#r5 .pair .hbar { grid-template-columns: 9.5rem 1fr 4.6rem; }
+#r5 .pair .hbar { grid-template-columns: 12rem 1fr 5.4rem; }
 #r5 .pair .hbar b { white-space: nowrap; }
 #r5 .pair .hbar__name { line-height: 1.25; }
 
@@ -375,10 +375,10 @@ a { color: inherit; }
   .explainer__steps { grid-template-columns: 1fr; }
   .cols__x .odd { visibility: hidden; }
   .cols__x { font-size: 11px; }
-  .hbar { grid-template-columns: 7.5rem 1fr 3rem; font-size: 14px; }
+  .hbar { grid-template-columns: 7.5rem 1fr 3.4rem; font-size: 14px; }
   .chart__axis { padding-left: calc(7.5rem + var(--space-3)); }
-  .pair--wide .hbar { grid-template-columns: 7.5rem 1fr 3rem; }
-  #r5 .pair .hbar { grid-template-columns: 7rem 1fr 4rem; }
+  .pair--wide .hbar { grid-template-columns: 7.5rem 1fr 3.4rem; }
+  #r5 .pair .hbar { grid-template-columns: 7rem 1fr 5.2rem; }
   .perfight li { grid-template-columns: 1fr; gap: var(--space-1); }
   .perfight b { font-size: 19px; }
   .fighter { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0 var(--space-4) 80px; }
