@@ -13,38 +13,33 @@ function progress(el) {
 }
 
 const hero = document.querySelector('.scene--hero');
-const crowd = hero.querySelector('.crowd');
-const ropes = hero.querySelector('.ropes');
 const words = hero.querySelector('.hero__words');
-const glove = hero.querySelector('.glove');
+const ropes = hero.querySelector('.ropes');
+const fighters = hero.querySelector('.fighters');
 const hint = hero.querySelector('.hero__hint');
-const wipe = hero.querySelector('.hero__wipe');
 
 const posterScene = document.querySelector('.scene--poster');
-const red = posterScene.querySelector('.stage__red');
 const poster = posterScene.querySelector('.poster');
 const caps = [...posterScene.querySelectorAll('.caption')];
 const marks = [...posterScene.querySelectorAll('.mark')];
 
-const bigs = [...document.querySelectorAll('.takeover')];
+// only rounds 1 and 2 get the sliding title, so it doesn't get old
+const bigs = [...document.querySelectorAll('.takeover--big')];
+const bands = [...document.querySelectorAll('.takeover')];
 
 function frame() {
-  const y = window.scrollY;
-
-  // hero: crowd slow, ropes faster, glove punches toward you
+  // hero: title lifts away, ropes and fighters sink, so the poster can rise up
   const hp = progress(hero);
-  crowd.style.transform = `translateY(${-y * 0.2}px)`;
-  ropes.style.transform = `translateY(${-y * 0.5}px)`;
-  words.style.opacity = 1 - clamp((hp - 0.35) / 0.25);
-  words.style.transform = `translateY(${-hp * 40}vh)`;
+  const e = ease(hp);
+  words.style.transform = `translateY(${-e * 30}vh) scale(${1 - e * 0.25})`;
+  words.style.opacity = 1 - clamp((hp - 0.25) / 0.45);
+  ropes.style.transform = `translateY(${e * 40}vh)`;
+  fighters.style.transform = `translateY(${e * 45}vh)`;
+  fighters.style.opacity = 1 - clamp((hp - 0.3) / 0.5);
   hint.style.opacity = 1 - clamp(hp * 6);
-  const g = ease(clamp(hp / 0.85));
-  glove.style.transform = `translate(${-g * 34}vw, ${g * 20}vh) scale(${1 + g * 7}) rotate(${-12 + g * 12}deg)`;
-  wipe.style.opacity = clamp((hp - 0.32) / 0.22);
 
-  // poster: red fades to arena, poster tilts in and pins
+  // poster tilts in and pins
   const pp = progress(posterScene);
-  red.style.opacity = 1 - clamp(pp / 0.1);
   const t = ease(clamp(pp / 0.2));
   poster.style.transform = `translateY(${(1 - t) * 80}vh) rotate(${-12 * (1 - t)}deg)`;
 
@@ -62,7 +57,7 @@ function frame() {
     m.classList.toggle('is-on', pp >= start + i * span + span * 0.45);
   });
 
-  // round titles: the big outlined word and the number slide opposite ways
+  // round 1 and 2 titles: outlined word and number slide opposite ways
   bigs.forEach((b) => {
     const r = b.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) return;
@@ -104,7 +99,7 @@ const roundWatch = new IntersectionObserver((entries) => {
 document.querySelectorAll('.round').forEach((s) => roundWatch.observe(s));
 
 // counter shows from round 1 until sources, turns red over red bands
-const intro = document.querySelector('.read--intro');
+const intro = document.querySelector('.intro');
 const sources = document.getElementById('sources');
 function chrome() {
   const vh = window.innerHeight;
@@ -113,7 +108,7 @@ function chrome() {
   const inRounds = document.getElementById('r1').getBoundingClientRect().top < vh * 0.5;
   card.classList.toggle('is-on', inRounds && !ended);
   dock.classList.toggle('is-on', started && !ended);
-  const overRed = bigs.some((b) => {
+  const overRed = bands.some((b) => {
     const r = b.getBoundingClientRect();
     return r.top < 60 && r.bottom > 60;
   });
@@ -135,3 +130,26 @@ document.querySelectorAll('.dotgrid').forEach((g) => {
   }
   g.appendChild(dots);
 });
+
+// fighters carousel: loads img/fighters/1.png, 2.png ... until one is missing
+(function loadFighters() {
+  const box = document.querySelector('.fighters');
+  const track = box.querySelector('.fighters__track');
+  const found = [];
+  const tryOne = (n) => {
+    const img = new Image();
+    img.onload = () => { found.push(img.src); tryOne(n + 1); };
+    img.onerror = () => {
+      if (!found.length) return;
+      // two copies so the loop is seamless
+      [...found, ...found].forEach((src) => {
+        const el = document.createElement('img');
+        el.src = src; el.alt = '';
+        track.appendChild(el);
+      });
+      box.classList.add('has-fighters');
+    };
+    img.src = `img/fighters/${n}.png`;
+  };
+  tryOne(1);
+})();
