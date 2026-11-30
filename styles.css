@@ -85,7 +85,7 @@ a { color: inherit; }
 .fighters { position: absolute; left: 0; right: 0; bottom: 0; height: 50vh; z-index: 2; overflow: hidden; display: none; will-change: transform, opacity; }
 .fighters.has-fighters { display: block; }
 .fighters::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, var(--surface)); pointer-events: none; }
-.fighters__track { display: flex; height: 100%; align-items: flex-end; width: max-content; animation: slide 70s linear infinite; }
+.fighters__track { display: flex; height: 100%; align-items: flex-end; width: max-content; animation: slide 140s linear infinite; }
 .fighters__track img { height: 92%; width: auto; margin-right: -7vh; display: block; }
 .fighters__track img:nth-child(even) { height: 80%; }
 .fighters__track img:nth-child(3n) { height: 100%; }
