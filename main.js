@@ -197,13 +197,6 @@ if (miniDots) {
     for (let i = 0; i < 20; i++) miniDots.appendChild(svgEl('circle', { cx: 3 + i * 6, cy: y, r: 2.4, class: i < hit ? 'hit' : 'no' }));
   });
 }
-const miniRounds = document.getElementById('miniRounds');
-if (miniRounds) {
-  for (let i = 0; i < 15; i++) {
-    miniRounds.appendChild(svgEl('rect', { x: i * 8, y: 16, width: 6.5, height: 12 }));
-    miniRounds.appendChild(svgEl('rect', { x: i * 8 + .4, y: 48.4, width: 5.7, height: 11.2, class: i < 12 ? 'today' : 'gone' }));
-  }
-}
 
 // scroll reveal: the squares and dots fill in once when the chart shows up, so you see the count build
 if (!rm && 'IntersectionObserver' in window) {
