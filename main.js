@@ -117,13 +117,11 @@ function chrome() {
   });
   card.classList.toggle('is-red', overRed);
 }
-// on phones the dock hides when you scroll down and comes back when you scroll up
-const phone = window.matchMedia('(max-width: 820px)');
+// the dock hides when you scroll down so it doesn't sit on the text, and comes back when you scroll up
 let lastY = window.scrollY;
 function tuck() {
   const y = window.scrollY;
-  if (phone.matches && Math.abs(y - lastY) > 8) dock.classList.toggle('is-tucked', y > lastY);
-  if (!phone.matches) dock.classList.remove('is-tucked');
+  if (Math.abs(y - lastY) > 8) dock.classList.toggle('is-tucked', y > lastY);
   lastY = y;
 }
 window.addEventListener('scroll', () => requestAnimationFrame(() => { chrome(); tuck(); }), { passive: true });
