@@ -136,10 +136,88 @@ document.querySelectorAll('.dotgrid').forEach((g) => {
   for (let i = 0; i < total; i++) {
     const d = document.createElement('span');
     if (i < hit) d.className = 'hit';
+    d.style.setProperty('--i', i);
     dots.appendChild(d);
   }
   g.appendChild(dots);
 });
+
+// waffles: data-parts="47 us,18 uk" makes 100 squares, colored in order
+document.querySelectorAll('.waffle').forEach((w) => {
+  let i = 0;
+  w.dataset.parts.split(',').forEach((part) => {
+    const [n, key] = part.trim().split(' ');
+    for (let k = 0; k < +n; k++) {
+      const s = document.createElement('span');
+      s.className = 'c-' + key;
+      s.style.setProperty('--i', i++);
+      w.appendChild(s);
+    }
+  });
+});
+
+// little people for the r5 memory icon arrays
+const person = '<circle cx="6" cy="4" r="3.3"/><path d="M1 20 V12.5 a5 5 0 0 1 10 0 V20 z"/>';
+document.querySelectorAll('.people').forEach((box) => {
+  const total = +box.dataset.total, hit = +box.dataset.hit;
+  for (let i = 0; i < total; i++) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 12 20');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = person;
+    if (i < hit) svg.classList.add('hit');
+    svg.style.setProperty('--i', i * 3);
+    box.appendChild(svg);
+  }
+});
+
+// hardy's record, one square per pro fight, grouped by result
+const rec = document.querySelector('.record__boxes');
+if (rec) {
+  [['win', 24], ['ko', 3], ['nc', 1]].forEach(([key, n]) => {
+    for (let k = 0; k < n; k++) {
+      const s = document.createElement('span');
+      s.className = 'c-' + key;
+      s.style.setProperty('--i', rec.children.length);
+      rec.appendChild(s);
+    }
+  });
+}
+
+// mini charts in the ending, drawn here so the numbers stay in one place
+const svgEl = (tag, attrs) => {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  return el;
+};
+const miniDots = document.getElementById('miniDots');
+if (miniDots) {
+  // 20 per row: 2 of 20 is 1 in 10, 5 of 20 is 1 in 4
+  [[2, 22], [5, 54]].forEach(([hit, y]) => {
+    for (let i = 0; i < 20; i++) miniDots.appendChild(svgEl('circle', { cx: 3 + i * 6, cy: y, r: 2.4, class: i < hit ? 'hit' : 'no' }));
+  });
+}
+const miniRounds = document.getElementById('miniRounds');
+if (miniRounds) {
+  for (let i = 0; i < 15; i++) {
+    miniRounds.appendChild(svgEl('rect', { x: i * 8, y: 16, width: 6.5, height: 12 }));
+    miniRounds.appendChild(svgEl('rect', { x: i * 8 + .4, y: 48.4, width: 5.7, height: 11.2, class: i < 12 ? 'today' : 'gone' }));
+  }
+}
+
+// scroll reveal: the squares and dots fill in once when the chart shows up, so you see the count build
+if (!rm && 'IntersectionObserver' in window) {
+  const reveals = [...document.querySelectorAll('.reveal')];
+  reveals.forEach((r) => r.classList.add('pre'));
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.remove('pre');
+      seen.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -20% 0px' });
+  reveals.forEach((r) => seen.observe(r));
+}
 
 // fighters carousel: loads img/fighters/1.webp, 2.webp ... until one is missing
 (function loadFighters() {

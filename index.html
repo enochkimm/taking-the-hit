@@ -6,7 +6,7 @@
   <title>Taking the Hit: What Boxing Does to the Brain</title>
   <meta name="description" content="A scrolling data story by Enoch Kim about boxing, brain injury, and what actually keeps fighters safe.">
   <link rel="preload" href="fonts/Anybody-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
@@ -73,28 +73,26 @@
     <section class="intro">
       <p class="intro__big">Boxers get hit in the head for a living.</p>
       <div class="intro__side">
-        <p class="lead">Most of them know it's dangerous and step in the ring anyway. So what is all that punishment doing to their brains?</p>
-        <p>This project looks at five questions:</p>
+        <p class="lead">Most know it's dangerous and fight anyway. So what is all that punishment doing to their brains?</p>
         <ol class="questions">
-          <li>How many boxers have died from ring injuries, and has that gone down over time?</li>
-          <li>What actually happens to your brain when you get knocked out or concussed?</li>
-          <li>Does brain damage like CTE get worse the more fights or years you have?</li>
-          <li>How does boxing compare with other contact sports like MMA and football, and is it the worst?</li>
-          <li>Which safety rules have actually helped reduce injuries and deaths?</li>
+          <li>How many boxers have died from ring injuries, and has that gone down? <a class="q-tag" href="#r2">Rounds 2 to 4</a></li>
+          <li>What happens to your brain when you get knocked out or concussed? <a class="q-tag" href="#r1">Round 1</a></li>
+          <li>Does brain damage like CTE get worse with more fights? <a class="q-tag" href="#r5">Rounds 5 and 6</a></li>
+          <li>How does boxing compare with MMA and football, and is it the worst? <a class="q-tag" href="#r7">Round 7</a></li>
+          <li>Which safety rules have actually helped? <a class="q-tag" href="#r8">Round 8</a></li>
         </ol>
       </div>
     </section>
 
-    <!-- r1 brain explainer (real svg). big animated round title (only r1 and r2 get this) -->
+    <!-- r1 brain explainer. the drawing leads, the steps do the talking -->
     <section class="round" id="r1" data-round="1">
       <header class="takeover takeover--red takeover--big">
         <p class="takeover__big" aria-hidden="true"><span>Round</span><span>1</span></p>
         <h2 class="takeover__title">The punch lands</h2>
       </header>
-      <div class="read">
+      <div class="read read--lead-chart">
         <div class="prose">
-          <p>Your brain floats in fluid inside your skull. A punch to the jaw snaps the head back and twists it. The brain lags behind, then hits and rotates against the inside of the skull.</p>
-          <p>That twisting does the most damage. It can stretch and tear nerve fibers deep in the brain and rip the veins on its surface, which causes bleeding.</p>
+          <p>Your brain floats in fluid inside your skull. When a punch twists the head, the brain turns late, and that twisting does the most damage.</p>
         </div>
         <figure class="chart explainer">
           <h3 class="chart__title">What the brain does when a punch lands</h3>
@@ -137,11 +135,11 @@
           </svg>
           <ol class="explainer__steps">
             <li><b>The punch</b>A shot to the jaw snaps the head back and twists it.</li>
-            <li><b>The brain lags</b>The skull turns fast. The brain, floating in fluid, falls behind, then turns against the inside of the skull. The dashed line is where it started.</li>
-            <li><b>Veins tear</b>Veins that bridge the gap between the brain and its tough outer covering stretch and can tear. Blood pools in that gap, a subdural hematoma.</li>
-            <li><b>Fibers stretch</b>Deep inside, the twisting stretches and tears long nerve fibers. Doctors call it diffuse axonal injury.</li>
+            <li><b>The brain lags</b>The skull turns fast. The brain falls behind, then turns against the inside of the skull. The dashed line is where it started.</li>
+            <li><b>Veins tear</b>Veins bridging the gap between the brain and its outer covering can tear. Blood pools there: a subdural hematoma.</li>
+            <li><b>Fibers stretch</b>Deep inside, long nerve fibers stretch and tear. Doctors call it diffuse axonal injury.</li>
           </ol>
-          <figcaption>Baird and colleagues name these two injuries, subdural hematoma and diffuse axonal injury, as the result of the turning forces in boxing. Simplified drawing, not to scale.</figcaption>
+          <figcaption>Baird and colleagues name these two injuries as the result of the turning forces in boxing. Simplified drawing, not to scale.</figcaption>
           <p class="chart__src">Sources: Baird et al., Neurosurgery (2010); Encyclopaedia Britannica, "Subdural hematoma"</p>
         </figure>
       </div>
@@ -155,13 +153,25 @@
       </header>
       <div class="read">
         <div class="prose">
-          <p>People have been counting boxing deaths for more than a hundred years. The Manuel Velazquez Collection, kept up by the historian Joseph Svinth, logs ring deaths back to 1725. The most recent published count, from October 2011, lists 1,865.</p>
-          <p>The chart starts in 1890 and stops at 2009, the last full decade in the collection. That stretch holds 1,595 of the 1,865 deaths.</p>
-          <p>Counted by decade, the worst stretch was the 1920s and 1930s, with more than 200 deaths each. Then the numbers fell. The 1980s had 83, a little over a third of the 1920s total.</p>
-          <p>The drop didn't keep going. The 2000s logged 103 deaths, more than either of the two decades before.</p>
-          <p class="note">The collection only has deaths someone wrote down, from pro and amateur fights all over the world, so the true totals are higher.</p>
+          <figure class="countbar">
+            <p class="bigstat"><span>1,865</span>known ring deaths, 1725 to October 2011</p>
+            <div class="countbar__bar" role="img" aria-label="Of the 1,865 deaths, 261 are not in the yearly table, 1,595 are from 1890 to 2009 and are charted here, and 9 are from 2010 to October 2011.">
+              <span class="countbar__rest" style="width:14%"></span>
+              <span class="countbar__in" style="width:85.5%"></span>
+              <span class="countbar__new" style="width:.5%"></span>
+            </div>
+            <div class="countbar__key">
+              <span><b>261</b>not in the yearly table, which starts in 1890</span>
+              <span class="countbar__key-in"><b>1,595</b>1890 to 2009, in the chart</span>
+              <span><b>9</b>2010 to October 2011</span>
+            </div>
+            <p class="chart__src">Data: Velazquez Collection, Svinth, Journal of Combative Sport (2011)</p>
+          </figure>
+          <p>The Manuel Velazquez Collection, kept by the historian Joseph Svinth, logs ring deaths back to 1725. The chart stops at 2009, its last full decade.</p>
+          <p class="note">These are only the deaths someone wrote down, pro and amateur, from all over the world, so the true totals are higher.</p>
         </div>
         <figure class="chart">
+          <p class="tag">Pro and amateur deaths</p>
           <h3 class="chart__title">Known boxing deaths per decade, 1890s to 2000s</h3>
           <div class="cols" role="img" aria-label="Column chart of boxing deaths per decade. 1890s 134, 1900s 112, 1910s 149, 1920s 233, 1930s 212, 1940s 123, 1950s 148, 1960s 117, 1970s 97, 1980s 83, 1990s 84, 2000s 103.">
             <p class="cols__y">Deaths per decade</p>
@@ -177,15 +187,16 @@
               <div class="col" style="--v:148"><b>148</b><i></i></div>
               <div class="col" style="--v:117"><b>117</b><i></i></div>
               <div class="col" style="--v:97"><b>97</b><i></i></div>
-              <div class="col" style="--v:83"><b>83</b><i></i></div>
+              <div class="col col--low" style="--v:83"><b>83</b><i></i></div>
               <div class="col" style="--v:84"><b>84</b><i></i></div>
-              <div class="col" style="--v:103"><b>103</b><i></i></div>
+              <div class="col col--up" style="--v:103"><b>103</b><i></i></div>
+              <p class="annot annot--peak" aria-hidden="true">The 1920s and 30s: the only decades over 200</p>
+              <p class="annot annot--low" aria-hidden="true">Down to 83 in the 1980s, then back up to 103</p>
             </div>
             <div class="cols__x" aria-hidden="true">
               <span>1890s</span><span class="odd">1900s</span><span>1910s</span><span class="odd">1920s</span><span>1930s</span><span class="odd">1940s</span><span>1950s</span><span class="odd">1960s</span><span>1970s</span><span class="odd">1980s</span><span>1990s</span><span class="odd">2000s</span>
             </div>
           </div>
-          <figcaption>The two red bars, the 1920s and 1930s, are the only decades over 200. The collection adds 9 more deaths for 2010 through October 2011, left off because that decade is incomplete.</figcaption>
           <p class="chart__src">Data: Velazquez Collection, Svinth, Journal of Combative Sport (2011), table of deaths by year. 1,595 deaths from 1890 to 2009. <a href="data/deaths.csv">Download the yearly data (CSV)</a></p>
         </figure>
       </div>
@@ -202,9 +213,14 @@
       </header>
       <div class="read">
         <div class="prose">
-          <p>The United States has more boxing deaths on record than anywhere else by a wide margin: 871 of the 1,865 in the Velazquez Collection. The UK and Australia come next. Together those three countries account for almost three out of every four deaths.</p>
-          <p>That lopsided count is partly about timing. Before World War II, boxing deaths were mostly in English speaking countries. From 1880 to 1945, 64% of the deaths on record were in the US.</p>
-          <p>After the war, boxing spread around the world through television, the Olympics and the end of colonial rule. From 1946 to 2010 the US share fell to 36%, with Mexico, Japan and the Philippines next in line.</p>
+          <figure class="lead-viz">
+            <h3 class="chart__title">Every known ring death since 1725, as 100 squares</h3>
+            <div class="waffle reveal" data-parts="47 us,18 uk,8 au,27 rest" role="img" aria-label="Of 100 squares, 47 are the United States, 18 the United Kingdom, 8 Australia and 27 everywhere else."></div>
+            <p class="wkey"><span><i class="c-us"></i>United States 47</span><span><i class="c-uk"></i>United Kingdom 18</span><span><i class="c-au"></i>Australia 8</span><span><i class="c-rest"></i>Everywhere else 27</span></p>
+            <p class="chart__src">Each square is about 19 of the 1,865 deaths. Shares rounded. Data: Velazquez Collection (2011)</p>
+          </figure>
+          <p>The US, the UK and Australia hold almost three of every four deaths on record.</p>
+          <p>Part of that is timing. Before World War II, boxing deaths were mostly in English speaking countries. After the war, television, the Olympics and the end of colonial rule spread the sport, and Mexico, Japan and the Philippines moved up the list.</p>
         </div>
         <figure class="chart">
           <h3 class="chart__title">Known boxing deaths by country, 1725 to 2011</h3>
@@ -223,16 +239,23 @@
           <p class="chart__src">Data: Velazquez Collection, Svinth, Journal of Combative Sport (2011), deaths by country. All 1,865 deaths. <a href="data/deaths_by_country.csv">Download the country data (CSV)</a></p>
 
           <h3 class="chart__title chart__title--second">US share of known deaths, before and after World War II</h3>
-          <div class="pair pair--wide">
-            <div class="hbar hbar--hot"><span class="hbar__name">1880 to 1945</span><span class="hbar__track"><i style="width:64%"></i></span><b>64%</b></div>
-            <div class="hbar hbar--quiet"><span class="hbar__name">1946 to 2010</span><span class="hbar__track"><i style="width:36%"></i></span><b>36%</b></div>
+          <div class="multiples">
+            <div>
+              <p class="multiples__head"><b>64%</b>1880 to 1945</p>
+              <div class="waffle waffle--small reveal" data-parts="64 us,36 rest" role="img" aria-label="64 of 100 squares are the United States"></div>
+            </div>
+            <div>
+              <p class="multiples__head"><b>36%</b>1946 to 2010</p>
+              <div class="waffle waffle--small reveal" data-parts="36 us,64 rest" role="img" aria-label="36 of 100 squares are the United States"></div>
+            </div>
           </div>
+          <p class="wkey"><span><i class="c-us"></i>United States</span><span><i class="c-rest"></i>Everywhere else</span></p>
           <p class="chart__src">Data: same collection. 594 of 932 deaths from 1880 to 1945, and 251 of 705 from 1946 to 2010.</p>
         </figure>
       </div>
     </section>
 
-    <!-- r4 how fights ended (real data) -->
+    <!-- r4 how fights ended and where the boxer collapsed (baird 2010 abstract) -->
     <section class="round" id="r4" data-round="4">
       <header class="takeover takeover--red takeover--stat">
         <div class="takeover__head">
@@ -243,23 +266,38 @@
       </header>
       <div class="read">
         <div class="prose">
-          <p>Of 339 pro boxing deaths between 1950 and 2007, 64% followed a knockout and another 15% a technical knockout, where the referee or doctor stops the fight. The average fighter who died was 24.</p>
+          <div class="statrow">
+            <p class="bigstat"><span>339</span>pro boxers died from 1950 to 2007</p>
+            <p class="bigstat"><span>24</span>their average age</p>
+          </div>
+          <p>Most of those deaths came after a knockout or a technical knockout, where the referee or doctor stops the fight.</p>
+          <p>Six in ten collapsed before they ever left the ring.</p>
+          <p class="note">This round and round 8 count pro deaths only. Rounds 2 and 3 count pro and amateur.</p>
         </div>
         <figure class="chart">
+          <p class="tag">Pro deaths only</p>
           <h3 class="chart__title">How the fight ended, for 339 pro boxers who died</h3>
-          <div class="split" role="img" aria-label="64 percent knockout, 15 percent technical knockout, 21 percent other or not recorded">
-            <div class="split__bar">
-              <span class="split__ko" style="width:64%">64%</span>
-              <span class="split__tko" style="width:15%">15%</span>
-              <span class="split__other" style="width:21%">21%</span>
+          <div class="waffle reveal" data-parts="64 ko,15 tko,21 other" role="img" aria-label="Of 100 squares, 64 knockout, 15 technical knockout, 21 other or not recorded"></div>
+          <p class="wkey"><span><i class="c-ko"></i>Knockout 64%</span><span><i class="c-tko"></i>Technical knockout 15%</span><span><i class="c-other"></i>Other or not recorded 21%</span></p>
+          <p class="chart__src">Each square is 1% of the 339 deaths.</p>
+
+          <h3 class="chart__title chart__title--second">Where the fatal collapse happened</h3>
+          <div class="where" role="img" aria-label="61% in the ring, 17% in the locker room, 22% outside the arena">
+            <div class="where__step">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="30"/><path d="M6 18 H42 M6 25 H42 M6 32 H42"/></svg>
+              <b>61%</b><span>In the ring</span>
             </div>
-            <div class="split__key">
-              <span><i class="split__ko"></i>Knockout</span>
-              <span><i class="split__tko"></i>Technical knockout</span>
-              <span><i class="split__other"></i>Other or not recorded</span>
+            <div class="where__step">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="6" width="22" height="36"/><circle cx="30" cy="25" r="2"/></svg>
+              <b>17%</b><span>In the locker room</span>
             </div>
+            <div class="where__step">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40 V20 L24 8 L42 20 V40 Z"/><path d="M24 30 H46 M40 24 L46 30 L40 36"/></svg>
+              <b>22%</b><span>Outside the arena</span>
+            </div>
+            <div class="where__bar" aria-hidden="true"><i style="width:61%"></i><i style="width:17%"></i><i style="width:22%"></i></div>
           </div>
-          <p class="chart__src">Data: Baird et al., Neurosurgery (2010), 1950 to 2007</p>
+          <p class="chart__src">Baird calls this the preterminal event. Data: Baird et al., Neurosurgery (2010), 1950 to 2007</p>
         </figure>
       </div>
     </section>
@@ -275,31 +313,26 @@
       </header>
       <div class="read">
         <div class="prose">
+          <figure class="lead-viz">
+            <h3 class="chart__title">Had trouble on a verbal memory test</h3>
+            <div class="people-row">
+              <p><b>1 in 10</b>no pro fights</p>
+              <div class="people reveal" data-total="20" data-hit="2" role="img" aria-label="2 of 20 people highlighted"></div>
+            </div>
+            <div class="people-row">
+              <p><b>1 in 4</b>over 15 pro fights</p>
+              <div class="people reveal" data-total="20" data-hit="5" role="img" aria-label="5 of 20 people highlighted"></div>
+            </div>
+            <p class="chart__src">Shares are rounded in the paper. The over 15 fights group was 11 fighters.</p>
+          </figure>
           <p>Deaths are rare. The bigger risk builds slowly.</p>
-          <p>The Cleveland Clinic's Professional Fighters Brain Health Study scans the brains of pro boxers and MMA fighters and tests how well they think. A 2015 paper from the study looked at 224 fighters.</p>
-          <p>Each extra pro fight was linked to a slightly smaller thalamus, a structure deep in the brain. For boxers it came to about 0.3 to 0.4% per fight. One fight barely registers, but fights pile up over a career.</p>
-          <p>The fighters with the most pro fights did worse on the tests. About 1 in 4 of those with more than 15 fights had trouble on a memory test, compared with about 1 in 10 of those with none. The ones who also fought more than once a year scored 8.8% lower on processing speed.</p>
-          <p class="note">The study compared different fighters at one point in time. It shows that more fights go along with more damage, though on its own it can't prove the fights caused it.</p>
+          <p>The Cleveland Clinic's Professional Fighters Brain Health Study scans and tests pro boxers and MMA fighters. A 2015 paper from it looked at 224 of them.</p>
+          <p>Each extra pro fight went with a slightly smaller thalamus and caudate, two structures deep in the brain, and slower thinking. One fight barely registers, but a career can hold dozens.</p>
+          <p class="note">The study compared different fighters at one point in time. More fights go along with more damage, though on its own it can't prove the fights caused it.</p>
         </div>
         <figure class="chart">
-          <h3 class="chart__title">Fighters with the most pro fights scored worse</h3>
-          <div class="pairs pairs--stack">
-            <div class="pair">
-              <p class="pair__q">Had trouble on a verbal memory test</p>
-              <div class="hbar hbar--quiet"><span class="hbar__name">No pro fights</span><span class="hbar__track"><i style="width:10%"></i></span><b>1 in 10</b></div>
-              <div class="hbar hbar--hot"><span class="hbar__name">Over 15 fights</span><span class="hbar__track"><i style="width:25%"></i></span><b>1 in 4</b></div>
-              <p class="pair__scale">Bars run from 0 to 100% of fighters</p>
-            </div>
-            <div class="pair">
-              <p class="pair__q">Processing speed score (no pro fights = 100)</p>
-              <div class="hbar hbar--quiet"><span class="hbar__name">No pro fights</span><span class="hbar__track"><i style="width:100%"></i></span><b>100</b></div>
-              <div class="hbar hbar--hot"><span class="hbar__name">Over 15 fights, over 1 a year</span><span class="hbar__track"><i style="width:91.2%"></i></span><b>91.2</b></div>
-            </div>
-          </div>
-          <p class="chart__src">Memory shares are rounded in the paper, and the over 15 fights group was small: 11 fighters. The speed score is 8.8% lower after adjusting for age, race and education. "Over 1 a year" means more than one pro fight a year on average.</p>
-
-          <h3 class="chart__title chart__title--second">What each extra fight was linked to</h3>
-          <svg class="deep" viewBox="40 10 560 222" role="img" aria-label="Side view of a brain facing right. The thalamus sits in the middle, deep inside. The caudate curves in a C shape over and around it.">
+          <h3 class="chart__title">What each extra fight was linked to</h3>
+          <svg class="deep" viewBox="40 10 640 222" role="img" aria-label="Side view of a brain facing right. The thalamus sits in the middle, deep inside, and was 0.3 to 0.4% smaller per fight in boxers. The caudate curves in a C shape over it and was 0.3% smaller per fight.">
             <!-- brain outline, side view facing right -->
             <path class="deep-brain" d="M60 120 C52 66 104 26 176 22 C252 18 330 38 362 86 C382 116 376 150 352 166 C334 178 310 176 296 184 C270 198 236 196 214 186 C196 206 162 214 132 204 C96 192 66 162 60 120 Z"/>
             <path class="deep-fold" d="M110 70 C140 52 168 76 198 58 C228 42 258 66 292 54"/>
@@ -312,19 +345,26 @@
             <path class="deep-caudate" d="M268 96 C262 72 228 62 196 68 C164 74 146 96 150 122 C152 136 162 146 176 150"/>
             <!-- thalamus -->
             <ellipse class="deep-thal" cx="214" cy="122" rx="28" ry="18"/>
-            <!-- labels -->
-            <path class="deep-lead" d="M243 122 L392 132"/>
-            <text class="deep-label" x="398" y="131">Thalamus</text>
-            <path class="deep-lead" d="M272 94 L392 64"/>
-            <text class="deep-label" x="398" y="64">Caudate</text>
+            <!-- labels with the per fight numbers -->
+            <path class="deep-lead" d="M243 124 L392 146"/>
+            <text class="deep-label" x="398" y="146">Thalamus</text>
+            <text class="deep-num" x="398" y="178">0.3 to 0.4%</text>
+            <text class="deep-sub" x="398" y="204">smaller per fight</text>
+            <path class="deep-lead" d="M272 94 L392 46"/>
+            <text class="deep-label" x="398" y="46">Caudate</text>
+            <text class="deep-num deep-num--blue" x="398" y="78">0.3%</text>
+            <text class="deep-sub" x="398" y="104">smaller per fight</text>
           </svg>
-          <p class="deep__cap">Both sit deep in the middle of the brain. Simplified drawing, not to scale.</p>
-          <ul class="perfight">
-            <li><b>0.3 to 0.4%</b>smaller thalamus, boxers (0.2 to 0.3% for MMA fighters)</li>
-            <li><b>0.3%</b>smaller caudate, another structure deep in the brain, across all fighters</li>
-            <li><b>0.19%</b>lower processing speed score</li>
-          </ul>
-          <p class="chart__src">Data: Bernick et al., British Journal of Sports Medicine (2015). 93 boxers, 131 MMA fighters and 22 people who don't fight.</p>
+          <p class="deep__cap">Simplified drawing, not to scale. The thalamus figure is for boxers. For MMA fighters it was 0.2 to 0.3% per fight. The caudate figure covers all fighters.</p>
+
+          <h3 class="chart__title chart__title--second">Processing speed score</h3>
+          <div class="dotplot" role="img" aria-label="Processing speed score. No pro fights: 100. Over 15 fights and over 1 a year: 91.2, which is 8.8% lower.">
+            <div class="dotplot__row"><span class="dotplot__name">No pro fights</span><span class="dotplot__track"><i style="left:100%"></i></span><b>100</b></div>
+            <div class="dotplot__row dotplot__row--hot"><span class="dotplot__name">Over 15 fights, over 1 a year</span><span class="dotplot__track"><i style="left:41.3%"></i><em class="dotplot__gap" style="left:41.3%;right:0"></em></span><b>91.2</b></div>
+            <div class="dotplot__axis" aria-hidden="true"><span style="left:0">85</span><span style="left:33.3%">90</span><span style="left:66.7%">95</span><span style="left:100%">100</span></div>
+            <p class="annot annot--dot" aria-hidden="true">8.8% lower, and 0.19% lower for every extra fight</p>
+          </div>
+          <p class="chart__src">Scale starts at 85. No pro fights = 100. Adjusted for age, race and education. "Over 1 a year" means more than one pro fight a year on average. Data: Bernick et al., British Journal of Sports Medicine (2015). 93 boxers, 131 MMA fighters and 22 people who don't fight.</p>
         </figure>
       </div>
     </section>
@@ -340,26 +380,34 @@
       </header>
       <div class="read">
         <div class="prose">
-          <p>In 1928, a doctor named Harrison Martland described something boxing fans already had a name for: "punch drunk." Fighters with slurred speech, shaky hands, and memory problems.</p>
-          <p>Today it's called CTE, chronic traumatic encephalopathy, and it can only be confirmed by looking at the brain after death.</p>
-          <p>In 1973, J. A. N. Corsellis and his colleagues studied the brains of 15 former boxers. In 2018, researchers went back to 14 of those brains with modern tests. Seven met today's criteria for CTE.</p>
-          <p>That still doesn't show athletes differ from anyone else. For that you need both groups from the same place, checked the same way. In 2015, Mayo Clinic researchers went through the records of their brain bank, found 66 men who had played contact sports, and compared them with 198 people of similar age and disease who hadn't. CTE showed up in 21 of the athletes and in none of the others.</p>
-          <p class="note">Everyone in the Mayo brain bank had a brain disease like Alzheimer's or Parkinson's when they died, and the old boxer brains were collected for research too. So these shares aren't the odds for every athlete or boxer. What holds up is the comparison: same bank, same tests, and CTE only in people who played contact sports.</p>
+          <figure class="lead-viz">
+            <h3 class="chart__title">Ninety years of boxer brains</h3>
+            <div class="ytl" role="img" aria-label="Timeline. 1928: Martland describes punch drunk boxers. 1973: Corsellis studies the brains of 15 former boxers. 2018: 14 of those brains are re-checked and 7 meet today's CTE criteria.">
+              <div class="ytl__line" aria-hidden="true"><i style="left:7.6%"></i><i style="left:50.5%"></i><i class="hot" style="left:93.3%"></i></div>
+              <div class="ytl__item"><b>1928</b>Martland describes "punch drunk" boxers</div>
+              <div class="ytl__item ytl__item--mid"><b>1973</b>Corsellis studies the brains of 15 former boxers</div>
+              <div class="ytl__item ytl__item--end"><b>2018</b>14 re-checked: 7 meet today's CTE criteria</div>
+            </div>
+            <p class="chart__src">Dots placed by year, 1920 to 2025. Data: Martland, JAMA (1928); Corsellis et al. (1973); Goldfinger et al. (2018)</p>
+          </figure>
+          <p>Fans called it "punch drunk": slurred speech, shaky hands, memory problems. Today it's called CTE, chronic traumatic encephalopathy, and it can only be confirmed by looking at the brain after death.</p>
+          <p>To compare athletes with everyone else, you need both groups from one place, checked the same way. A 2015 look at the Mayo Clinic brain bank did that.</p>
+          <p class="note">Everyone in the Mayo bank had a brain disease like Alzheimer's or Parkinson's, and the old boxer brains were collected for research, so neither share is the odds for every athlete. The comparison is what holds up: same bank, same tests, CTE only in people who played contact sports.</p>
         </div>
         <figure class="chart">
           <h3 class="chart__title">CTE in one brain bank, same tests for everyone</h3>
           <div class="dots">
-            <div class="dotgrid" data-total="66" data-hit="21"><p><b>21</b> of 66 men who played contact sports</p></div>
-            <div class="dotgrid" data-total="198" data-hit="0"><p><b>0</b> of 198 people who didn't</p></div>
+            <div class="dotgrid reveal" data-total="66" data-hit="21"><p><b>21</b> of 66 men who played contact sports</p></div>
+            <div class="dotgrid reveal" data-total="198" data-hit="0"><p><b>0</b> of 198 people who didn't</p></div>
           </div>
           <p class="dotkey"><i class="dotkey__hit"></i>Had CTE <i></i>No CTE <span>Each dot is one person</span></p>
           <p class="chart__src">Nine of the 66 athletes had boxed, and 2 of those 9 had CTE. Data: Bieniek et al., Acta Neuropathologica (2015)</p>
 
           <h3 class="chart__title chart__title--second">The 1973 boxer brains, re-checked in 2018</h3>
           <div class="dots dots--one">
-            <div class="dotgrid" data-total="14" data-hit="7"><p><b>7</b> of 14 former boxers met today's criteria for CTE</p></div>
+            <div class="dotgrid reveal" data-total="14" data-hit="7"><p><b>7</b> of 14 former boxers met today's criteria for CTE</p></div>
           </div>
-          <p class="chart__src">There was no comparison group in this series. Data: Goldfinger et al., Acta Neuropathologica (2018), re-examining Corsellis et al., Psychological Medicine (1973)</p>
+          <p class="chart__src">No comparison group in this series. Data: Goldfinger et al., Acta Neuropathologica (2018), re-examining Corsellis et al., Psychological Medicine (1973)</p>
         </figure>
       </div>
 
@@ -367,12 +415,21 @@
       <article class="fighter">
         <div class="fighter__left">
           <h3 class="fighter__name">Heather<br>Hardy</h3>
-          <p class="fighter__meta">Former WBO featherweight champion. 24 wins, 3 losses and 1 no contest as a pro.</p>
+          <p class="fighter__meta">Former WBO featherweight champion</p>
+          <div class="record" role="img" aria-label="Pro record: 24 wins, 3 losses, 1 no contest">
+            <div class="record__boxes reveal"></div>
+            <p class="wkey"><span><i class="c-win"></i>24 wins</span><span><i class="c-ko"></i>3 losses</span><span><i class="c-nc"></i>1 no contest</span></p>
+            <p class="chart__src">Grouped by result, not in fight order. Data: BoxRec</p>
+          </div>
         </div>
         <div class="fighter__right">
-          <p>Heather Hardy grew up in Brooklyn and became a world champion. In lawsuits she filed after retiring, she says she now lives with CTE and frontal lobe damage, with daily seizures, convulsions, and muscle spasms.</p>
-          <p>A second suit, filed in 2026 against Jake Paul's company Most Valuable Promotions, says her 2023 rematch with Amanda Serrano caused permanent brain damage, memory loss and double vision.</p>
-          <p class="note">These are claims in her lawsuits, and no court has ruled on them. CTE can only be confirmed after death, so any diagnosis while she is alive is based on symptoms and fight history.</p>
+          <p>Hardy grew up in Brooklyn and became a world champion. In lawsuits filed after she retired, she says she lives with CTE and frontal lobe damage, with daily seizures, convulsions and muscle spasms.</p>
+          <ol class="suits">
+            <li><b>2023</b>Rematch with Amanda Serrano on a Most Valuable Promotions card</li>
+            <li><b>2025</b>Sues Everlast and others over chronic brain injury</li>
+            <li><b>2026</b>Sues Most Valuable Promotions, saying the rematch caused permanent brain damage, memory loss and double vision</li>
+          </ol>
+          <p class="note">These are claims in her lawsuits, and no court has ruled on them. CTE can only be confirmed after death, so any diagnosis while she is alive is based on symptoms and fight history. Sources: Combat Sports Law (2025), Just Women's Sports (2026).</p>
         </div>
       </article>
     </section>
@@ -388,12 +445,27 @@
       </header>
       <div class="read">
         <div class="prose">
-          <p>Ranking sports by brain damage sounds easy, but each sport gets studied its own way. College sports count concussions per game and practice, and by that count wrestling, ice hockey and football come out on top. Boxing isn't an NCAA sport, so it isn't in those numbers.</p>
-          <p class="note">College concussion rates: NCAA Injury Surveillance Program, 2009 to 2014. Men's wrestling had 10.9 concussions per 10,000 games and practices, men's ice hockey 7.9 and football 6.7.</p>
-          <p>I couldn't find a study that measures boxing and team sports like football or hockey the same way. So there's no fair ranking of all of them. What does exist are two head to head comparisons.</p>
-          <p>Doctors in Edmonton went through more than a decade of post fight exams for boxers and MMA fighters. MMA fighters got hurt more often, mostly with bruises. Boxers were more likely to be knocked unconscious or to have a serious eye injury.</p>
-          <p>The Mayo Clinic brain bank from round 6 also broke its athletes down by sport. CTE turned up in 16 of 43 football players and 2 of 9 boxers. With only 9 boxers, that gap could easily be chance.</p>
-          <p><b>The answer:</b> nobody can fairly call boxing the worst, because no study I could find measures every sport the same way. Next to MMA, boxing knocks fighters out more often. Next to football, both show CTE, and there are too few boxers to rank them.</p>
+          <figure class="lead-viz">
+            <h3 class="chart__title">College concussion rates leave boxing out</h3>
+            <p class="chart__unit">Concussions per 10,000 games and practices, men's NCAA sports</p>
+            <div class="hbars hbars--tight">
+              <div class="hbar"><span class="hbar__name">Wrestling</span><span class="hbar__track"><i style="width:90.8%"></i></span><b>10.9</b></div>
+              <div class="hbar"><span class="hbar__name">Ice hockey</span><span class="hbar__track"><i style="width:65.8%"></i></span><b>7.9</b></div>
+              <div class="hbar"><span class="hbar__name">Football</span><span class="hbar__track"><i style="width:55.8%"></i></span><b>6.7</b></div>
+              <div class="hbar hbar--none"><span class="hbar__name">Boxing</span><span class="hbar__track"><em>not an NCAA sport</em></span><b></b></div>
+            </div>
+            <p class="chart__src">Bars run from 0 to 12. Data: NCAA Injury Surveillance Program, 2009 to 2014</p>
+          </figure>
+          <p>I couldn't find a study that measures boxing and team sports the same way, so there's no fair ranking of all of them.</p>
+          <p>Two head to head comparisons do exist: post fight exams in Edmonton, and CTE by sport in the Mayo brain bank from round 6.</p>
+          <div class="verdict">
+            <p class="verdict__head">So is boxing the worst?</p>
+            <dl>
+              <div><dt>Vs. MMA</dt><dd>Boxers were knocked out more often. MMA fighters got hurt more often, mostly bruises.</dd></div>
+              <div><dt>Vs. football</dt><dd>Both show CTE in the same brain bank. With only 9 boxers, the gap could be chance.</dd></div>
+              <div><dt>Vs. every sport</dt><dd>No study measures them all the same way, so nobody can fairly call it the worst.</dd></div>
+            </dl>
+          </div>
         </div>
         <figure class="chart">
           <h3 class="chart__title">Boxing vs. MMA, post fight exams in Edmonton</h3>
@@ -406,6 +478,7 @@
             <p class="scalebars__q">Knocked unconscious</p>
             <div class="hbar hbar--hot"><span class="hbar__name">Boxing</span><span class="hbar__track"><i style="width:11.83%"></i></span><b>7.1%</b></div>
             <div class="hbar"><span class="hbar__name">MMA</span><span class="hbar__track"><i style="width:7%"></i></span><b>4.2%</b></div>
+            <p class="annot annot--bar" aria-hidden="true">Boxers were knocked out 1.7 times as often</p>
             <p class="scalebars__q">Serious eye injury</p>
             <div class="hbar hbar--hot"><span class="hbar__name">Boxing</span><span class="hbar__track"><i style="width:1.83%"></i></span><b>1.1%</b></div>
             <div class="hbar"><span class="hbar__name">MMA</span><span class="hbar__track"><i style="width:0.5%"></i></span><b>0.3%</b></div>
@@ -414,11 +487,12 @@
 
           <h3 class="chart__title chart__title--second">CTE by sport in the Mayo Clinic brain bank</h3>
           <div class="dots dots--rows">
-            <div class="dotgrid" data-total="43" data-hit="16"><p><b>16</b> of 43 football players</p></div>
-            <div class="dotgrid" data-total="9" data-hit="2"><p><b>2</b> of 9 boxers</p></div>
+            <div class="dotgrid reveal" data-total="43" data-hit="16"><p><b>16</b> of 43 football players</p></div>
+            <div class="dotgrid reveal" data-total="9" data-hit="2"><p><b>2</b> of 9 boxers</p></div>
           </div>
+          <p class="annot annot--plain" aria-hidden="true">Only 9 boxers: too few to compare rates</p>
           <p class="dotkey"><i class="dotkey__hit"></i>Had CTE <i></i>No CTE <span>Each dot is one person</span></p>
-          <p class="chart__src">Too few boxers to compare rates. One man played both sports and counts in both rows. Data: Bieniek et al., Acta Neuropathologica (2015)</p>
+          <p class="chart__src">One man played both sports and counts in both rows. Data: Bieniek et al., Acta Neuropathologica (2015)</p>
         </figure>
       </div>
     </section>
@@ -434,8 +508,19 @@
       </header>
       <div class="read">
         <div class="prose">
-          <p>In 1982, Duk-koo Kim died after a title fight with Ray Mancini. That same year the WBC voted to cut its title fights from 15 rounds to 12, and the other big sanctioning bodies followed later in the 1980s. Pro boxing deaths fell significantly after 1983.</p>
-          <p>Researchers who studied 339 pro deaths found nothing tying the drop to fewer rounds. Their best explanation is less exposure to head blows, through shorter careers and fewer fights, plus more medical oversight and stricter rules.</p>
+          <figure class="lead-viz">
+            <h3 class="chart__title">Title fights lost three rounds</h3>
+            <div class="rounds" role="img" aria-label="Title fights went from 15 rounds to 12, up to 9 fewer minutes of fighting.">
+              <p class="rounds__name">Before the change</p>
+              <div class="rounds__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="rounds__name">Today</p>
+              <div class="rounds__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="gone"></i><i class="gone"></i><i class="gone"></i></div>
+              <p class="annot annot--plain">Up to 9 fewer minutes of fighting, but researchers couldn't tie the drop in deaths to it</p>
+            </div>
+            <p class="chart__src">Each block is one 3 minute round. Data: DAZN; Baird et al. (2010)</p>
+          </figure>
+          <p>In 1982, Duk-koo Kim died after a title fight with Ray Mancini. That year the WBC voted to cut its title fights from 15 rounds to 12. The other big sanctioning bodies followed later in the 1980s.</p>
+          <p>Pro deaths fell significantly after 1983. The researchers' best explanation is less exposure to head blows (shorter careers, fewer fights) plus more medical oversight and stricter rules.</p>
           <p class="note">That drop is in pro deaths only. The count in round 2 also includes amateurs, and it rose again in the 2000s.</p>
         </div>
         <figure class="chart">
@@ -443,16 +528,16 @@
           <ol class="timeline">
             <li><b>1928</b>Harrison Martland describes "punch drunk" boxers in JAMA</li>
             <li class="timeline--hit"><b>1982</b>Duk-koo Kim dies after a title fight with Ray Mancini</li>
-            <li class="timeline--safe"><b>1983</b>Title fights start going from 15 rounds to 12, led by the WBC. The other big sanctioning bodies follow by the late 1980s</li>
-            <li class="timeline--safe"><b>After 1983</b>Pro boxing deaths fall significantly, but researchers can't tie it to the shorter fights</li>
-            <li class="timeline--safe"><b>2013</b>Olympic style boxing drops headgear for elite men. A later study of those bouts finds fewer stoppages from head blows without it</li>
+            <li class="timeline--safe"><b>1983</b>Title fights start going from 15 rounds to 12, led by the WBC</li>
+            <li class="timeline--safe"><b>After 1983</b>Pro boxing deaths fall significantly</li>
+            <li class="timeline--safe"><b>2013</b>Olympic style boxing drops headgear for elite men. A later study finds fewer stoppages from head blows without it</li>
           </ol>
           <p class="chart__src">Data: Martland (1928), Baird et al. (2010), CNN (2019), DAZN, AIBA headgear study (2017)</p>
         </figure>
       </div>
     </section>
 
-    <!-- ending -->
+    <!-- ending. one mini chart per question -->
     <section class="round round--end" id="end" data-round="F">
       <header class="takeover takeover--red takeover--stat">
         <div class="takeover__head">
@@ -463,16 +548,61 @@
       <div class="ending">
         <p class="ending__big">Less deadly than it was. Still adding up.</p>
         <div class="ending__side">
-          <p>Boxing kills fewer fighters than it did a hundred years ago. For most fighters, the bigger risk is the damage that builds over a whole career.</p>
-          <ol class="answers">
-            <li><b>Deaths</b>Known ring deaths peaked in the 1920s and 1930s and fell by more than half by the 1980s. They haven't kept falling since.</li>
-            <li><b>The brain</b>A punch twists the head. The brain turns against the skull, which can tear veins and stretch nerve fibers.</li>
-            <li><b>Adding up</b>Fighters with more pro fights had smaller brain structures and did worse on memory and speed tests. In one brain bank, CTE showed up only in people who had played contact sports.</li>
-            <li><b>Other sports</b>No study I found measures boxing and team sports the same way, so there's no fair ranking. In the same exams, boxers were knocked unconscious more often than MMA fighters. In the same brain bank, CTE showed up in both football players and boxers.</li>
-            <li><b>Safety</b>Pro deaths fell after 1983. The researchers credit shorter careers, fewer fights and more medical oversight more than shorter title fights.</li>
-          </ol>
-          <p>The changes that seem to have helped the most limit how much punishment a fighter takes: shorter careers, fewer fights, and doctors at ringside who can stop a fight.</p>
+          <p>Boxing kills fewer fighters than it did a hundred years ago. For most, the bigger risk is damage that builds over a career.</p>
+          <p>What seems to help most limits that punishment: shorter careers, fewer fights, and ringside doctors who can stop a fight.</p>
         </div>
+      </div>
+      <div class="recap">
+        <h3 class="recap__title">The five questions, answered</h3>
+        <ol class="recap__list">
+          <li class="recap__card">
+            <p class="recap__q"><span>1</span>Deaths</p>
+            <svg viewBox="0 0 120 64" role="img" aria-label="Deaths per decade, peaking in the 1920s and 1930s">
+              <g class="mini-cols">
+                <rect x="1" y="35.2" width="8" height="28.8"/><rect x="11" y="39.9" width="8" height="24.1"/><rect x="21" y="32" width="8" height="32"/>
+                <rect class="hot" x="31" y="14" width="8" height="50"/><rect class="hot" x="41" y="18.5" width="8" height="45.5"/>
+                <rect x="51" y="37.6" width="8" height="26.4"/><rect x="61" y="32.2" width="8" height="31.8"/><rect x="71" y="38.9" width="8" height="25.1"/>
+                <rect x="81" y="43.2" width="8" height="20.8"/><rect x="91" y="46.2" width="8" height="17.8"/><rect x="101" y="46" width="8" height="18"/><rect x="111" y="41.9" width="8" height="22.1"/>
+              </g>
+              <text class="mini-t" x="30" y="9">233</text><text class="mini-t" x="88" y="38">83</text>
+            </svg>
+            <p class="recap__a">Peaked in the 1920s and 30s, fell by more than half by the 1980s, and hasn't kept falling.</p>
+          </li>
+          <li class="recap__card">
+            <p class="recap__q"><span>2</span>The brain</p>
+            <svg viewBox="0 0 120 64" role="img" aria-label="The brain turns late inside the skull">
+              <ellipse class="mini-ghost" cx="60" cy="34" rx="40" ry="24"/>
+              <ellipse class="mini-brain" cx="60" cy="34" rx="40" ry="24" transform="rotate(-12 60 34)"/>
+              <path class="mini-arrow" d="M28 10 C44 2 66 0 86 4"/><path class="mini-arrow" d="M80 0 L87 4 L80 9"/>
+            </svg>
+            <p class="recap__a">A punch twists the head. The brain turns late, which can tear veins and stretch nerve fibers.</p>
+          </li>
+          <li class="recap__card">
+            <p class="recap__q"><span>3</span>Adding up</p>
+            <svg viewBox="0 0 120 64" role="img" aria-label="Memory trouble: 1 in 10 with no pro fights, 1 in 4 with over 15">
+              <g class="mini-dots" id="miniDots"></g>
+              <text class="mini-t mini-t--l" x="0" y="11">No pro fights</text><text class="mini-t mini-t--l" x="0" y="43">Over 15 fights</text>
+            </svg>
+            <p class="recap__a">More fights went with smaller brain structures and worse memory and speed scores.</p>
+          </li>
+          <li class="recap__card">
+            <p class="recap__q"><span>4</span>Other sports</p>
+            <svg viewBox="0 0 120 64" role="img" aria-label="Knocked unconscious: boxing 7.1%, MMA 4.2%">
+              <text class="mini-t mini-t--l" x="0" y="20">Boxing</text><rect class="hot" x="36" y="11" width="62.1" height="12"/><text class="mini-t mini-t--l" x="101" y="21">7.1</text>
+              <text class="mini-t mini-t--l" x="0" y="46">MMA</text><rect class="mid" x="36" y="37" width="36.8" height="12"/><text class="mini-t mini-t--l" x="76" y="47">4.2</text>
+            </svg>
+            <p class="recap__a">No fair ranking exists. In the same exams, boxers were knocked out more often than MMA fighters.</p>
+          </li>
+          <li class="recap__card">
+            <p class="recap__q"><span>5</span>Safety</p>
+            <svg viewBox="0 0 120 64" role="img" aria-label="Title fights went from 15 rounds to 12">
+              <g class="mini-rounds" id="miniRounds"></g>
+              <text class="mini-t mini-t--l" x="0" y="11">15 rounds</text><text class="mini-t mini-t--l" x="0" y="43">12 rounds</text>
+            </svg>
+            <p class="recap__a">Pro deaths fell after 1983. Less exposure gets more credit than shorter title fights.</p>
+          </li>
+        </ol>
+        <p class="chart__src">Mini charts redrawn from the rounds above: Velazquez Collection (2011), Baird et al. (2010), Bernick et al. (2015), Karpman et al. (2016), DAZN.</p>
       </div>
     </section>
 
@@ -518,6 +648,6 @@
     <p>Taking the Hit, by Enoch Kim</p>
   </footer>
 
-  <script src="main.js?v=20"></script>
+  <script src="main.js?v=21"></script>
 </body>
 </html>
