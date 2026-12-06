@@ -6,7 +6,8 @@
   <title>Taking the Hit: What Boxing Does to the Brain</title>
   <meta name="description" content="A scrolling data story by Enoch Kim about boxing, brain injury, and what actually keeps fighters safe.">
   <link rel="preload" href="fonts/Anybody-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5505a'/%3E%3Cpath d='M5 9h10v4h-3v10H8V13H5zM17 9h4v5h3V9h4v14h-4v-5h-3v5h-4z' fill='%23071426'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
 
@@ -91,54 +92,55 @@
         <p class="takeover__label takeover__label--q"><span class="qchip">Question 1</span></p>
         <h2 class="takeover__title">The punch lands</h2>
       </header>
-      <div class="read read--lead-chart">
-        <div class="prose">
-          <p>Your brain floats in fluid inside your skull. When a punch twists the head, the brain turns late, and that twisting does the most damage.</p>
-        </div>
+      <div class="read read--wide">
+        <p class="lead lead--wide">Your brain floats in fluid inside your skull. When a punch twists the head, the brain turns late, and that twisting does the most damage.</p>
         <figure class="chart explainer">
           <h3 class="chart__title">What the brain does when a punch lands</h3>
           <svg class="explainer__art" viewBox="0 0 420 300" role="img" aria-label="Side view of a skull with the brain inside. A punch hits the jaw from the right, the head twists, the brain lags and turns inside the skull, a vein between brain and skull tears and bleeds, and nerve fibers deep inside stretch.">
             <defs>
               <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
-              <clipPath id="brainclip"><ellipse cx="200" cy="128" rx="112" ry="76" transform="rotate(-9 200 128)"/></clipPath>
+              <clipPath id="brainclip"><ellipse cx="200" cy="128" rx="112" ry="76"/></clipPath>
             </defs>
             <!-- skull, side view facing right -->
             <path class="ex-skull" d="M62 140 C58 66 128 22 206 20 C292 18 352 66 354 132 C355 150 352 160 358 172 L366 188 C369 194 364 198 358 198 L352 200 C352 214 346 226 334 232 L328 252 C324 264 312 270 298 268 L262 262 C250 260 246 250 250 238 C214 240 170 240 130 228 C88 214 64 184 62 140 Z"/>
             <!-- where the brain sat before the hit -->
-            <ellipse class="ex-ghost" cx="200" cy="128" rx="112" ry="76"/>
+            <ellipse class="ex-ghost s2" cx="200" cy="128" rx="112" ry="76"/>
             <!-- brain, turned a little behind the skull -->
+            <g class="ex-turns">
             <g clip-path="url(#brainclip)">
-              <ellipse class="ex-brain" cx="200" cy="128" rx="112" ry="76" transform="rotate(-9 200 128)"/>
+              <ellipse class="ex-brain" cx="200" cy="128" rx="112" ry="76"/>
               <path class="ex-fold" d="M100 110 C130 92 150 120 178 100 C206 80 226 108 256 92 C276 82 292 96 306 90"/>
               <path class="ex-fold" d="M96 150 C126 132 150 160 180 142 C210 124 236 150 266 132 C284 122 300 134 312 128"/>
               <path class="ex-fold" d="M118 186 C146 170 172 194 204 178 C232 164 256 182 284 168"/>
               <!-- stretched nerve fibers deep inside -->
-              <path class="ex-fiber" d="M150 132 C172 120 186 146 206 134 C224 124 236 144 254 132"/>
-              <path class="ex-fiber" d="M156 146 C176 136 190 158 210 148 C226 140 238 156 250 148"/>
+              <path class="ex-fiber s4" d="M150 132 C172 120 186 146 206 134 C224 124 236 144 254 132"/>
+              <path class="ex-fiber s4" d="M156 146 C176 136 190 158 210 148 C226 140 238 156 250 148"/>
             </g>
-            <ellipse class="ex-brain-line" cx="200" cy="128" rx="112" ry="76" transform="rotate(-9 200 128)"/>
+            <ellipse class="ex-brain-line" cx="200" cy="128" rx="112" ry="76"/>
+            </g>
             <!-- bridging veins across the gap, one torn and bleeding -->
             <path class="ex-vein" d="M150 58 L146 30"/>
             <path class="ex-vein" d="M196 50 L198 22"/>
-            <path class="ex-vein ex-vein--torn" d="M246 46 L249 36 M251 30 L254 22"/>
-            <path class="ex-bleed" d="M222 40 C238 26 270 24 292 36 C276 34 258 36 240 46 Z"/>
+            <path class="ex-vein ex-vein--whole s3off" d="M246 46 L254 22"/>
+            <path class="ex-vein ex-vein--torn s3" d="M246 46 L249 36 M251 30 L254 22"/>
+            <path class="ex-bleed s3" d="M222 40 C238 26 270 24 292 36 C276 34 258 36 240 46 Z"/>
             <!-- the head twists -->
-            <path class="ex-turn" d="M84 52 C110 22 150 6 196 4" marker-end="url(#ah)"/>
+            <path class="ex-turn s2" d="M84 52 C110 22 150 6 196 4" marker-end="url(#ah)"/>
             <!-- the brain lags -->
-            <path class="ex-lag" d="M118 84 C132 70 150 62 168 58" marker-end="url(#ah)"/>
+            <path class="ex-lag s2" d="M118 84 C132 70 150 62 168 58" marker-end="url(#ah)"/>
             <!-- the punch -->
-            <path class="ex-punch" d="M414 238 L356 228" marker-end="url(#ah)"/>
+            <path class="ex-punch s1" d="M414 238 L356 228" marker-end="url(#ah)"/>
             <!-- step numbers -->
-            <g class="ex-num"><circle cx="396" cy="210" r="13"/><text x="396" y="215">1</text></g>
-            <g class="ex-num"><circle cx="64" cy="58" r="13"/><text x="64" y="63">2</text></g>
-            <g class="ex-num"><circle cx="304" cy="18" r="13"/><text x="304" y="23">3</text></g>
-            <g class="ex-num"><circle cx="202" cy="168" r="13"/><text x="202" y="173">4</text></g>
+            <g class="ex-num s1"><circle cx="396" cy="210" r="13"/><text x="396" y="215">1</text></g>
+            <g class="ex-num s2"><circle cx="64" cy="58" r="13"/><text x="64" y="63">2</text></g>
+            <g class="ex-num s3"><circle cx="304" cy="18" r="13"/><text x="304" y="23">3</text></g>
+            <g class="ex-num s4"><circle cx="202" cy="168" r="13"/><text x="202" y="173">4</text></g>
           </svg>
           <ol class="explainer__steps">
-            <li><b>The punch</b>A shot to the jaw snaps the head back and twists it.</li>
-            <li><b>The brain lags</b>The skull turns fast. The brain falls behind, then turns against the inside of the skull. The dashed line is where it started.</li>
-            <li><b>Veins tear</b>Veins bridging the gap between the brain and its outer covering can tear. Blood pools there: a subdural hematoma.</li>
-            <li><b>Fibers stretch</b>Deep inside, long nerve fibers stretch and tear. Doctors call it diffuse axonal injury.</li>
+            <li tabindex="0"><b>The punch</b>A shot to the jaw snaps the head back and twists it.</li>
+            <li tabindex="0"><b>The brain lags</b>The skull turns fast. The brain falls behind, then turns against the inside of the skull. The dashed line is where it started.</li>
+            <li tabindex="0"><b>Veins tear</b>Veins bridging the gap between the brain and its outer covering can tear. Blood pools there: a subdural hematoma.</li>
+            <li tabindex="0"><b>Fibers stretch</b>Deep inside, long nerve fibers stretch and tear. Doctors call it diffuse axonal injury.</li>
           </ol>
           <figcaption>Baird and colleagues name these two injuries as the result of the turning forces in boxing. Simplified drawing, not to scale.</figcaption>
           <p class="chart__src">Sources: Baird et al., Neurosurgery (2010); Encyclopaedia Britannica, "Subdural hematoma"</p>
@@ -197,7 +199,7 @@
               <div class="col" style="--v:84"><b>84</b><i></i></div>
               <div class="col col--up" style="--v:103"><b>103</b><i></i></div>
               <p class="annot annot--peak" aria-hidden="true">The 1920s and 30s: the only decades over 200</p>
-              <p class="annot annot--low" aria-hidden="true">Down to 83 in the 1980s, then back up to 103</p>
+              <p class="annot annot--low" aria-hidden="true">Low of 83, then back up</p>
             </div>
             <div class="cols__x" aria-hidden="true">
               <span>1890s</span><span class="odd">1900s</span><span>1910s</span><span class="odd">1920s</span><span>1930s</span><span class="odd">1940s</span><span>1950s</span><span class="odd">1960s</span><span>1970s</span><span class="odd">1980s</span><span>1990s</span><span class="odd">2000s</span>
@@ -315,7 +317,7 @@
           <p class="takeover__label">Round 5 <span class="qchip">Question 3</span></p>
           <h2 class="takeover__title">The damage you don't see</h2>
         </div>
-        <p class="takeover__stat"><span>8.8%</span>lower processing speed score for fighters with over 15 pro fights at more than 1 a year, compared with people with none</p>
+        <p class="takeover__stat"><span>8.8%</span>lower processing speed for the busiest fighters: over 15 pro fights, more than one a year</p>
       </header>
       <div class="read">
         <div class="prose">
@@ -682,6 +684,6 @@
     <p>Taking the Hit, by Enoch Kim</p>
   </footer>
 
-  <script src="main.js?v=22"></script>
+  <script src="main.js?v=23"></script>
 </body>
 </html>

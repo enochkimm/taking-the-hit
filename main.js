@@ -34,17 +34,18 @@ function frame() {
   const e = ease(hp);
   words.style.transform = `translateY(${-e * 30}vh) scale(${1 - e * 0.25})`;
   words.style.opacity = 1 - clamp((hp - 0.25) / 0.45);
-  // on phones the hero is short, so the fighters stay put and scroll off with the page instead of fading to an empty screen
-  const sink = small.matches ? 0 : 45;
-  ropes.style.transform = `translateY(${e * (small.matches ? 0 : 40)}vh)`;
-  fighters.style.transform = `translateY(${e * sink}vh)`;
-  fighters.style.opacity = small.matches ? 1 : 1 - clamp((hp - 0.3) / 0.5);
+  // the fighters stay and scroll off with the page. fading them out left a whole empty screen before the poster
+  const sink = small.matches ? 0 : 8;
+  ropes.style.transform = `translateY(${e * sink}vh)`;
+  fighters.style.transform = `translateY(${e * sink * 1.5}vh)`;
   hint.style.opacity = 1 - clamp(hp * 6);
 
   // poster tilts in and pins. small offset so there's no empty screen before it shows up
   const pp = progress(posterScene);
   const t = ease(clamp(pp / 0.2));
-  poster.style.transform = `translateY(${(1 - t) * 30}vh) rotate(${-12 * (1 - t)}deg)`;
+  // the poster is built at 340px wide, so on big screens it gets scaled up to fill the height
+  const big = small.matches ? 1 : clamp(window.innerHeight * 0.74 / 510, 1, 1.6);
+  poster.style.transform = `translateY(${(1 - t) * 30}vh) rotate(${-12 * (1 - t)}deg) scale(${big})`;
 
   // captions fly past one at a time, each one drops its mark on the poster
   const start = 0.22, span = 0.18;
@@ -53,7 +54,7 @@ function frame() {
     const lt = clamp((pp - a) / span);
     const on = pp >= a && pp < a + span;
     c.style.opacity = on ? Math.min(1, lt * 6, (1 - lt) * 6) : 0;
-    c.style.transform = `translateY(${(0.5 - lt) * 70}vh)`;
+    c.style.transform = `translateY(${(0.5 - lt) * (small.matches ? 70 : 22)}vh)`;
   });
   marks.forEach((m) => {
     const i = +m.dataset.mark;
@@ -64,10 +65,12 @@ function frame() {
   bigs.forEach((b) => {
     const r = b.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) return;
+    // word comes in from the left, number from the right, and they stop side by side
     const p = clamp(1 - r.bottom / (window.innerHeight + r.height));
+    const gap = 1 - ease(clamp(p / 0.45));
     const [w, n] = b.querySelectorAll('.takeover__big span');
-    w.style.transform = `translateX(${(0.5 - p) * 24}vw)`;
-    n.style.transform = `translateX(${(p - 0.5) * 30}vw)`;
+    w.style.transform = `translateX(${-gap * 22}vw)`;
+    n.style.transform = `translateX(${gap * 40}vw)`;
   });
 }
 
@@ -212,25 +215,40 @@ if (!rm && 'IntersectionObserver' in window) {
   reveals.forEach((r) => seen.observe(r));
 }
 
-// fighters carousel: loads img/fighters/1.webp, 2.webp ... until one is missing
+// brain explainer: the four steps play in order the first time you see it,
+// and pointing at a step dims the rest of the drawing
+const explainer = document.querySelector('.explainer');
+if (explainer) {
+  const pick = (n) => { if (n) explainer.dataset.step = n; else delete explainer.dataset.step; };
+  explainer.querySelectorAll('.explainer__steps li').forEach((li, i) => {
+    li.addEventListener('mouseenter', () => pick(i + 1));
+    li.addEventListener('mouseleave', () => pick(0));
+    li.addEventListener('focus', () => pick(i + 1));
+    li.addEventListener('blur', () => pick(0));
+  });
+  if (!rm && 'IntersectionObserver' in window) {
+    explainer.classList.add('pre');
+    const play = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      explainer.classList.remove('pre');
+      play.disconnect();
+    }, { threshold: 0.55 });
+    play.observe(explainer.querySelector('.explainer__art'));
+  }
+}
+
+// fighters carousel: img/fighters/1.webp up to this number
+const FIGHTERS = 12;
 (function loadFighters() {
   const box = document.querySelector('.fighters');
   const track = box.querySelector('.fighters__track');
-  const found = [];
-  const tryOne = (n) => {
-    const img = new Image();
-    img.onload = () => { found.push(img.src); tryOne(n + 1); };
-    img.onerror = () => {
-      if (!found.length) return;
-      // two copies so the loop never jumps
-      [...found, ...found].forEach((src) => {
-        const el = document.createElement('img');
-        el.src = src; el.alt = '';
-        track.appendChild(el);
-      });
-      box.classList.add('has-fighters');
-    };
-    img.src = `img/fighters/${n}.webp`;
-  };
-  tryOne(1);
+  // two copies so the loop never jumps
+  for (let copy = 0; copy < 2; copy++) {
+    for (let n = 1; n <= FIGHTERS; n++) {
+      const el = document.createElement('img');
+      el.src = `img/fighters/${n}.webp`; el.alt = '';
+      track.appendChild(el);
+    }
+  }
+  box.classList.add('has-fighters');
 })();
