@@ -53,7 +53,7 @@ a { color: inherit; }
 .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 
 /* hero */
-.scene--hero { height: 135vh; }
+.scene--hero { height: 170vh; }
 .scene--hero .stage {
   background: radial-gradient(ellipse at 50% 30%, #2a1730 0%, var(--surface) 62%);
 }
@@ -93,6 +93,8 @@ a { color: inherit; }
 
 /* poster scene */
 .scene--poster { height: 360vh; }
+/* the poster scene starts early so the poster is already rising while the fighters fade */
+@media (min-width: 821px) { .scene--poster { margin-top: -90vh; z-index: 2; } }
 .poster {
   position: absolute; z-index: 1;
   left: 50%; top: 50%;
@@ -702,7 +704,7 @@ a { color: inherit; }
 .rm .scene--hero { height: auto; }
 .rm .scene--hero .stage { position: relative; height: 100vh; }
 .rm .fighters__track { animation: none; }
-.rm .scene--poster { height: auto; }
+.rm .scene--poster { height: auto; margin-top: 0; }
 .rm .scene--poster .stage { position: relative; height: auto; min-height: 100vh; padding: var(--space-7) var(--space-6); display: grid; grid-template-columns: auto 1fr; gap: var(--space-6); align-items: center; }
 .rm .poster { position: relative; left: auto; top: auto; margin: 0; }
 .rm .mark { opacity: 1; transform: rotate(var(--r, -10deg)); }
