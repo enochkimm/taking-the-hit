@@ -740,3 +740,4 @@ a { color: inherit; }
   .cols .annot--low { top: calc(var(--pad) + 74px); }
   .cols__x { font-size: 10px; letter-spacing: -.02em; }
 }
+.present.nobar .pbar { display: none; }
