@@ -256,3 +256,69 @@ const FIGHTERS = 12;
   }
   box.classList.add('has-fighters');
 })();
+
+// present mode: press P (or open the page with #present at the end of the link).
+// it hides the fine print, makes the reading text bigger, and the arrow keys jump from stop to stop
+const STOPS = [
+  ['#top', 'Taking the Hit: what boxing does to the brain'],
+  ['.scene--poster', '1,865 known ring deaths. For most fighters the damage builds slowly'],
+  ['.intro', 'Five questions, one per round'],
+  ['#r1 .explainer', 'Round 1: the brain turns late, and that twist does the damage'],
+  ['#r2 .read', 'Round 2: deaths peaked in the 1920s and 30s, fell, then rose again'],
+  ['#r3 .read', 'Round 3: 47% of known deaths happened in the United States'],
+  ['#r4 .read', 'Round 4: 64% of pro deaths followed a knockout'],
+  ['#r5 .read', 'Round 5: more fights went with lower test scores'],
+  ['#r6 .read', 'Round 6: CTE showed up only in people who played contact sports'],
+  ['#r7 .read', 'Round 7: no fair ranking exists. Boxers were knocked out more often than MMA fighters'],
+  ['#r8 .read', 'Round 8: fighting less and ringside doctors explain the drop. Shorter title fights do not'],
+  ['.ending', 'Less deadly than it was. Still adding up'],
+  ['.recap', 'The five questions, answered'],
+];
+const bar = document.createElement('div');
+bar.className = 'pbar';
+bar.innerHTML = '<span class="pbar__n"></span><span class="pbar__t"></span><span class="pbar__k">\u2190 \u2192 to move, P to exit</span>';
+document.body.appendChild(bar);
+let stop = 0;
+
+function stopY(i) {
+  const el = document.querySelector(STOPS[i][0]);
+  const top = el.getBoundingClientRect().top + window.scrollY;
+  if (i === 0) return 0;
+  // the poster is a long pinned scene, so land near its end when every stamp is on
+  if (el.classList.contains('scene--poster') && !rm) return top + (el.offsetHeight - window.innerHeight) * 0.9;
+  return top - 72;
+}
+function showStop() {
+  bar.querySelector('.pbar__n').textContent = (stop + 1) + ' / ' + STOPS.length;
+  bar.querySelector('.pbar__t').textContent = STOPS[stop][1];
+}
+function go(i) {
+  stop = Math.max(0, Math.min(STOPS.length - 1, i));
+  window.scrollTo({ top: stopY(stop), behavior: rm ? 'auto' : 'smooth' });
+  showStop();
+}
+// keeps the bar right when you scroll by hand between stops
+function nearest() {
+  let best = 0;
+  for (let i = 0; i < STOPS.length; i++) if (stopY(i) <= window.scrollY + window.innerHeight * 0.4) best = i;
+  return best;
+}
+function present(on) {
+  document.body.classList.toggle('present', on);
+  if (on) { stop = nearest(); showStop(); }
+}
+window.addEventListener('keydown', (ev) => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  if (ev.key === 'p' || ev.key === 'P') { present(!document.body.classList.contains('present')); return; }
+  if (!document.body.classList.contains('present')) return;
+  if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); go(nearest() + 1); }
+  if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); go(Math.max(0, stop - 1)); }
+  if (ev.key === 'Escape') present(false);
+});
+let barTick = 0;
+window.addEventListener('scroll', () => {
+  if (!document.body.classList.contains('present')) return;
+  clearTimeout(barTick);
+  barTick = setTimeout(() => { stop = nearest(); showStop(); }, 150);
+}, { passive: true });
+if (location.hash === '#present') present(true);
