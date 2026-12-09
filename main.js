@@ -34,10 +34,14 @@ function frame() {
   const e = ease(hp);
   words.style.transform = `translateY(${-e * 30}vh) scale(${1 - e * 0.25})`;
   words.style.opacity = 1 - clamp((hp - 0.25) / 0.45);
-  // the fighters stay and scroll off with the page. fading them out left a whole empty screen before the poster
-  const sink = small.matches ? 0 : 8;
+  // on big screens the fighters and ropes sink and fade while the poster comes up over them.
+  // on phones they just scroll off with the page
+  const sink = small.matches ? 0 : 30;
+  const fade = small.matches ? 1 : 1 - clamp((hp - 0.35) / 0.5);
   ropes.style.transform = `translateY(${e * sink}vh)`;
-  fighters.style.transform = `translateY(${e * sink * 1.5}vh)`;
+  ropes.style.opacity = fade;
+  fighters.style.transform = `translateY(${e * sink * 1.2}vh)`;
+  fighters.style.opacity = fade;
   hint.style.opacity = 1 - clamp(hp * 6);
 
   // poster tilts in and pins. small offset so there's no empty screen before it shows up
