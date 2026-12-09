@@ -257,7 +257,7 @@ const FIGHTERS = 12;
   box.classList.add('has-fighters');
 })();
 
-// present mode: press P (or open the page with #present at the end of the link).
+// present mode: press P (or open the page with #present at the end of the link). B hides the bar.
 // it hides the fine print, makes the reading text bigger, and the arrow keys jump from stop to stop
 const STOPS = [
   ['#top', 'Taking the Hit: what boxing does to the brain'],
@@ -276,7 +276,7 @@ const STOPS = [
 ];
 const bar = document.createElement('div');
 bar.className = 'pbar';
-bar.innerHTML = '<span class="pbar__n"></span><span class="pbar__t"></span><span class="pbar__k">\u2190 \u2192 to move, P to exit</span>';
+bar.innerHTML = '<span class="pbar__n"></span><span class="pbar__t"></span>';
 document.body.appendChild(bar);
 let stop = 0;
 
@@ -311,6 +311,8 @@ window.addEventListener('keydown', (ev) => {
   if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
   if (ev.key === 'p' || ev.key === 'P') { present(!document.body.classList.contains('present')); return; }
   if (!document.body.classList.contains('present')) return;
+  // B hides the bar if you'd rather present without it
+  if (ev.key === 'b' || ev.key === 'B') { document.body.classList.toggle('nobar'); return; }
   if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); go(nearest() + 1); }
   if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); go(Math.max(0, stop - 1)); }
   if (ev.key === 'Escape') present(false);
